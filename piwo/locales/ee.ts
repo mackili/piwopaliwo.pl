@@ -9,6 +9,9 @@ export default {
     toggleTheme: "Vaheta teemat",
     edit: "Muuda",
     NavMenu: {
+        trapster: "Trapster",
+        trapster_description:
+            "Arva ära Poola trash-räpi aasta ja ehita ajajoon",
         home: "Avaleht",
         games: "Mängud",
         blog: "Blogi",
@@ -36,6 +39,56 @@ export default {
         drankAt: "Joodud",
         autoDate: "Automaatne kuupäev",
         manualDate: "Käsitsi kuupäev",
+    },
+    Trapster: {
+        tagline:
+            "Poola trash-räpp ajajoonel. Kuula, arva aasta ära ja võta kaart.",
+        resume: "Jätka viimast mängu",
+        players: "Mängijad või meeskonnad",
+        defaultName: "Mängija {n}",
+        addPlayer: "Lisa mängija",
+        removePlayer: "Eemalda mängija {n}",
+        target: "Võiduks vajalikud kaardid",
+        start: "Alusta",
+        rulesTitle: "Reeglid",
+        rule1: "Pane lugu mängima ja aseta see oma ajajoonel õigesse kohta.",
+        rule2:
+            "Õige koht: kaart on sinu. Kui tead ka pealkirja ja esitajat, saad õlle.",
+        rule3:
+            "Vastane võib panustada õlle teisele kohale. Kui sina eksid ja tema mitte, saab kaardi tema.",
+        rule4:
+            "1 õlle eest saad loo vahele jätta, {price} õlle eest saad kaardi ilma arvamata.",
+        spotifyNote:
+            "Muusika tuleb Spotifyst. Sisse logimata kuuled lühikest katkendit. Lood sisaldavad vängeid sõnu.",
+        turn: "Kord: {name}",
+        play: "Esita",
+        pause: "Paus",
+        playerError:
+            "Spotify ei laadinud. Kontrolli ühendust või reklaamiblokeerijat ja värskenda lehte.",
+        playerStuck:
+            "Brauser blokeerib heli. Näita pleierit ja käivita see käsitsi. Seal on näha pealkiri, nii et palu seda teha kellelgi, kes praegu ei arva.",
+        showPlayer: "Näita pleierit",
+        lock: "Kinnita",
+        skip: "Jäta vahele (1 õlu)",
+        buy: "Osta kaart ({price} õlut)",
+        broken: "Ei tööta, anna teine",
+        stealTitle: "Kas keegi pole nõus?",
+        stealHint:
+            "Vali mängija ja seejärel ajajoonel teine koht. Katse maksab 1 õlle.",
+        reveal: "Näita vastust",
+        correct: "Õige! Kaart on sinu.",
+        wrong: "Vale. Kaart läheb ära.",
+        stolen: "{name} varastab kaardi!",
+        bonus: "Pealkiri ja esitaja õiged",
+        next: "Edasi",
+        beers: "Õlled: {n}",
+        timeline: "Ajajoon: {name}",
+        slotBefore: "Enne {year}",
+        slotAfter: "Pärast {year}",
+        slotBetween: "{from} ja {to} vahel",
+        won: "Võit! Voore: {n}",
+        draw: "Viik! Voore: {n}",
+        playAgain: "Mängi uuesti",
     },
     ScoreTracker: {
         title: "Skooride jälgija",

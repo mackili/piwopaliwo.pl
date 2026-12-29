@@ -9,6 +9,9 @@ const translations = {
     toggleTheme: "Toggle theme",
     edit: "Edit",
     NavMenu: {
+        trapster: "Trapster",
+        trapster_description:
+            "Guess the year of Polish trash rap and build a timeline",
         home: "Home",
         games: "Games",
         blog: "Blog",
@@ -38,6 +41,57 @@ const translations = {
         drankAt: "Drank at",
         autoDate: "Automatic date",
         manualDate: "Manual date",
+    },
+    Trapster: {
+        tagline:
+            "Polish trash rap on a timeline. Listen, guess the year, take the card.",
+        resume: "Resume your last game",
+        players: "Players or teams",
+        defaultName: "Player {n}",
+        addPlayer: "Add player",
+        removePlayer: "Remove player {n}",
+        target: "Cards needed to win",
+        start: "Start",
+        rulesTitle: "Rules",
+        rule1:
+            "Play the track and put it in the right place on your timeline.",
+        rule2:
+            "Right place: you keep the card. If you also name the title and artist, you get a beer.",
+        rule3:
+            "A rival can bet a beer on a different place. If you were wrong and they were right, they take the card.",
+        rule4:
+            "Spend 1 beer to skip a track, or {price} beers to get a card without guessing.",
+        spotifyNote:
+            "Music plays from Spotify. Without logging in you hear a short preview. Explicit lyrics.",
+        turn: "{name}'s turn",
+        play: "Play",
+        pause: "Pause",
+        playerError:
+            "Spotify didn't load. Check your connection or ad blocker, then refresh the page.",
+        playerStuck:
+            "Your browser is blocking the sound. Show the player and start it by hand. It shows the title, so ask someone who isn't guessing to do it.",
+        showPlayer: "Show player",
+        lock: "Lock it in",
+        skip: "Skip (1 beer)",
+        buy: "Buy a card ({price} beers)",
+        broken: "Not working, give me another",
+        stealTitle: "Anyone disagree?",
+        stealHint:
+            "Pick a player, then a different place on the timeline. Each attempt costs 1 beer.",
+        reveal: "Reveal",
+        correct: "Correct! The card is yours.",
+        wrong: "Wrong. The card is gone.",
+        stolen: "{name} steals the card!",
+        bonus: "Named title and artist",
+        next: "Next",
+        beers: "Beers: {n}",
+        timeline: "{name}'s timeline",
+        slotBefore: "Before {year}",
+        slotAfter: "After {year}",
+        slotBetween: "Between {from} and {to}",
+        won: "You win! Rounds played: {n}",
+        draw: "It's a draw! Rounds played: {n}",
+        playAgain: "Play again",
     },
     ScoreTracker: {
         title: "Score tracker",

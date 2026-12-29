@@ -9,6 +9,9 @@ export default {
     toggleTheme: "Přepnout motiv",
     edit: "Upravit",
     NavMenu: {
+        trapster: "Trapster",
+        trapster_description:
+            "Hádej rok polského trash rapu a sestav časovou osu",
         home: "Domů",
         games: "Hry",
         blog: "Blog",
@@ -38,6 +41,56 @@ export default {
         drankAt: "Vypito",
         autoDate: "Automatické datum",
         manualDate: "Ruční datum",
+    },
+    Trapster: {
+        tagline:
+            "Polský trash rap na časové ose. Poslouchej, hádej rok a ber kartu.",
+        resume: "Pokračovat v poslední hře",
+        players: "Hráči nebo týmy",
+        defaultName: "Hráč {n}",
+        addPlayer: "Přidat hráče",
+        removePlayer: "Odebrat hráče {n}",
+        target: "Kolik karet vyhrává",
+        start: "Začít",
+        rulesTitle: "Pravidla",
+        rule1: "Pusť skladbu a umísti ji na správné místo na své časové ose.",
+        rule2:
+            "Správné místo: karta je tvoje. Když uhodneš i název a interpreta, dostaneš pivo.",
+        rule3:
+            "Soupeř může vsadit pivo na jiné místo. Pokud se spleteš a on trefí, karta je jeho.",
+        rule4:
+            "Za 1 pivo skladbu přeskočíš, za {price} piva získáš kartu bez hádání.",
+        spotifyNote:
+            "Hudba hraje ze Spotify. Bez přihlášení uslyšíš krátkou ukázku. Pozor: vulgární texty.",
+        turn: "Hraje {name}",
+        play: "Přehrát",
+        pause: "Pozastavit",
+        playerError:
+            "Spotify se nenačetlo. Zkontroluj připojení nebo blokování reklam a obnov stránku.",
+        playerStuck:
+            "Prohlížeč blokuje zvuk. Zobraz přehrávač a spusť ho ručně. Ukazuje název, takže ať to udělá někdo, kdo právě nehádá.",
+        showPlayer: "Zobrazit přehrávač",
+        lock: "Potvrdit",
+        skip: "Přeskočit (1 pivo)",
+        buy: "Koupit kartu ({price} piva)",
+        broken: "Nefunguje, dej jinou",
+        stealTitle: "Nesouhlasí někdo?",
+        stealHint:
+            "Vyber hráče a potom jiné místo na ose. Pokus stojí 1 pivo.",
+        reveal: "Odhalit",
+        correct: "Správně! Karta je tvoje.",
+        wrong: "Špatně. Karta propadá.",
+        stolen: "{name} krade kartu!",
+        bonus: "Uhodnutý název i interpret",
+        next: "Další",
+        beers: "Piva: {n}",
+        timeline: "Časová osa: {name}",
+        slotBefore: "Před {year}",
+        slotAfter: "Po {year}",
+        slotBetween: "Mezi {from} a {to}",
+        won: "Výhra! Počet kol: {n}",
+        draw: "Remíza! Počet kol: {n}",
+        playAgain: "Hrát znovu",
     },
     ScoreTracker: {
         title: "Sledování skóre",
