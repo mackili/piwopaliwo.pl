@@ -18,6 +18,9 @@ const translations = {
         hangman: "Wisielec",
         hangman_description:
             "Wymyślajcie tajne hasła i zgadujcie je litera po literze",
+        guessWord: "Zgadnij hasło",
+        guessWord_description:
+            "Wszyscy znają hasło oprócz jednej osoby",
         trapster: "Trapster",
         trapster_description:
             "Zgadnij rok polskiego trash rapu i ułóż oś czasu",
@@ -184,6 +187,44 @@ const translations = {
         yourTeamGuess: "Zgaduje Twój zespół! Wybierz literę",
         yourTeamWord: "To hasło Twojego zespołu. Nie podpowiadaj!",
         players: "Gracze",
+    },
+    GuessWord: {
+        title: "Zgadnij hasło",
+        tagline:
+            "Wszyscy znają hasło oprócz jednej osoby. Ona zadaje pytania, a reszta odpowiada: prawda czy nieprawda.",
+        orVisit:
+            "albo wejdź na piwopaliwo.pl i wpisz kod w grze „Zgadnij hasło”",
+        turnModeHint:
+            "Po kolei jedna osoba wymyśla hasło, a następna zgaduje. Hasło widzą wszyscy oprócz zgadującego i odpowiadają na jego pytania. Zgadnięte: piją wszyscy oprócz niego. Poddaje się: pije sam. Gra trwa, aż host ją zakończy.",
+        yourTurnHint:
+            "Od 3 do 40 znaków, może być kilka słów. Zobaczą je wszyscy oprócz osoby, która zgaduje.",
+        random: "Wylosuj hasło",
+        willGuess: "Zgadywać będzie {name}",
+        youWillGuess: "Teraz Ty będziesz zgadywać!",
+        theWord: "Hasło",
+        guessing: "Zgaduje {name}",
+        youGuess: "Ty zgadujesz!",
+        askLabel: "Zadaj pytanie albo podaj hasło",
+        askPlaceholder: "np. Czy to można zjeść?",
+        ask: "Zapytaj",
+        askAloud: "Pytam na głos",
+        aloud: "Pytanie na głos",
+        giveUp: "Poddaję się",
+        waitingForAsk: "{name} wymyśla pytanie…",
+        true: "Prawda",
+        false: "Nieprawda",
+        split: "Zdania podzielone",
+        noAnswer: "Czeka na odpowiedź",
+        hit: "Zgadnięte!",
+        confirm: "Hasło odgadnięte",
+        peek: "Podejrzyj hasło",
+        hide: "Ukryj hasło",
+        asked: "Pytania: {n}",
+        endRound: "Zakończ rundę",
+        solved: "Zgadnięte! Piją wszyscy oprócz: {name}",
+        notSolved: "Nie tym razem! Pije {name}",
+        finalHint:
+            "Za odgadnięte hasło: 3 punkty do 10 pytań, 2 do 20, potem 1",
     },
     Trapster: {
         tagline:

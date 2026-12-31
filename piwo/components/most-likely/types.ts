@@ -21,7 +21,12 @@ const TeamSchema = z.object({
     total: z.number(),
 });
 
-const GameKindSchema = z.enum(["most_likely", "never_ever", "hangman"]);
+const GameKindSchema = z.enum([
+    "most_likely",
+    "never_ever",
+    "hangman",
+    "guess_word",
+]);
 
 /** All these games use the same rooms, see the migrations */
 export type GameKind = z.infer<typeof GameKindSchema>;
@@ -30,6 +35,7 @@ export const GAME_PATHS: Record<GameKind, string> = {
     most_likely: "/games/most-likely",
     never_ever: "/games/never-ever",
     hangman: "/games/hangman",
+    guess_word: "/games/guess-word",
 };
 
 /** What `wml_state` returns, see supabase/migrations */
@@ -70,6 +76,23 @@ export const GameStateSchema = z.discriminatedUnion("member", [
                 guesserId: z.string().nullable(),
                 /** With teams, anyone in this one can guess */
                 guesserTeamId: z.string().nullable(),
+            })
+            .optional(),
+        guessWord: z
+            .object({
+                guesserId: z.string().nullable(),
+                asks: z.array(
+                    z.object({
+                        id: z.number(),
+                        /** Null when it was asked out loud */
+                        text: z.string().nullable(),
+                        solved: z.boolean(),
+                        yes: z.number(),
+                        no: z.number(),
+                        /** The user's own answer */
+                        mine: z.boolean().nullable(),
+                    }),
+                ),
             })
             .optional(),
         queueCount: z.number(),

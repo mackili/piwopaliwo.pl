@@ -18,6 +18,9 @@ export default {
         hangman: "Poomismäng",
         hangman_description:
             "Mõelge välja salajasi sõnu ja arvake neid tähthaaval",
+        guessWord: "Arva sõna ära",
+        guessWord_description:
+            "Kõik peale ühe mängija teavad sõna",
         trapster: "Trapster",
         trapster_description:
             "Arva ära Poola trash-räpi aasta ja ehita ajajoon",
@@ -191,6 +194,44 @@ export default {
         yourTeamGuess: "Sinu meeskond arvab! Vali täht",
         yourTeamWord: "See on sinu meeskonna sõna. Ära vihja!",
         players: "Mängijad",
+    },
+    GuessWord: {
+        title: "Arva sõna ära",
+        tagline:
+            "Kõik peale ühe mängija teavad sõna. Tema küsib ja teised vastavad: tõsi või vale.",
+        orVisit:
+            "või ava piwopaliwo.pl ja sisesta kood mängus „Arva sõna ära”",
+        turnModeHint:
+            "Mängitakse kordamööda: üks mõtleb sõna välja ja järgmine arvab. Kõik peale arvaja näevad sõna ja vastavad tema küsimustele. Arvatud: joovad kõik teised. Alla antud: joob arvaja. Mäng kestab, kuni korraldaja selle lõpetab.",
+        yourTurnHint:
+            "3 kuni 40 märki, võib olla ka mitu sõna. Seda näevad kõik peale arvaja.",
+        random: "Juhuslik sõna",
+        willGuess: "Arvama hakkab {name}",
+        youWillGuess: "Nüüd hakkad sina arvama!",
+        theWord: "Sõna",
+        guessing: "Arvab {name}",
+        youGuess: "Sina arvad!",
+        askLabel: "Esita küsimus või paku sõna",
+        askPlaceholder: "nt Kas seda saab süüa?",
+        ask: "Küsi",
+        askAloud: "Küsin valjusti",
+        aloud: "Valjusti esitatud küsimus",
+        giveUp: "Annan alla",
+        waitingForAsk: "{name} mõtleb küsimust…",
+        true: "Tõsi",
+        false: "Vale",
+        split: "Arvamused lahknevad",
+        noAnswer: "Ootab vastust",
+        hit: "Arvatud!",
+        confirm: "Sõna on ära arvatud",
+        peek: "Piilu sõna",
+        hide: "Peida sõna",
+        asked: "Küsimusi: {n}",
+        endRound: "Lõpeta voor",
+        solved: "Arvatud! Joovad kõik peale: {name}",
+        notSolved: "Seekord mitte! Joob {name}",
+        finalHint:
+            "Iga arvatud sõna eest: kuni 10 küsimusega 3 punkti, kuni 20 küsimusega 2, edasi 1",
     },
     Trapster: {
         tagline:

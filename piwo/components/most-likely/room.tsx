@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { QRCodeSVG } from "qrcode.react";
 import {
     CheckIcon,
+    DicesIcon,
     LoaderCircle,
     MaximizeIcon,
     MonitorIcon,
@@ -22,10 +23,12 @@ import { UserAvatar } from "@/components/user-avatar";
 import { useCurrentLocale, useI18n } from "@/locales/client";
 import { prompts } from "./prompts";
 import { GAME_PATHS, GameKind, MemberState, Player } from "./types";
+import { GuessWord } from "./guess-word";
 import { Hangman, isValidWord, MAX_WORD_LENGTH } from "./hangman";
 import { PRIMARY, Run, ViewProps } from "./shared";
 import { Teams } from "./teams";
 import { useGame } from "./use-game";
+import { randomWord } from "./words";
 
 const READY_MADE_OPTIONS = [0, 5, 10, 20] as const;
 const MAX_QUESTION_LENGTH = 140;
@@ -62,6 +65,16 @@ const TEXTS = {
         writing: "Hangman.writing",
         submit: "Hangman.submit",
         finalHint: "Hangman.finalHint",
+    },
+    guess_word: {
+        start: "Hangman.word",
+        orVisit: "GuessWord.orVisit",
+        turnModeHint: "GuessWord.turnModeHint",
+        addPlaceholder: "Hangman.addPlaceholder",
+        yourTurnHint: "GuessWord.yourTurnHint",
+        writing: "Hangman.writing",
+        submit: "Hangman.submit",
+        finalHint: "GuessWord.finalHint",
     },
 } as const;
 /**
@@ -182,6 +195,8 @@ export default function Room({
                 <Writing key={state.round} {...view} />
             ) : state.kind === "hangman" ? (
                 <Hangman key={state.round} {...view} />
+            ) : state.kind === "guess_word" ? (
+                <GuessWord key={state.round} {...view} />
             ) : (
                 <>
                     <Round key={state.round} {...view} />
@@ -925,9 +940,15 @@ function Writing({ state, screen, pending, run }: ViewProps) {
     const { code, round } = state;
     const [writeHere, setWriteHere] = useState(false);
     const texts = TEXTS[state.kind];
+    const locale = useCurrentLocale();
     const isHangman = state.kind === "hangman";
+    /** Not a question, but a word that somebody else has to guess */
+    const isSecret = isHangman || state.kind === "guess_word";
+    const guesser = state.players.find(
+        (p) => p.id === state.guessWord?.guesserId,
+    );
     const start = t(texts.start);
-    const text = isHangman
+    const text = isSecret
         ? draft.trim().normalize("NFC")
         : trimQuestion(draft, start);
     const isValid = isHangman ? isValidWord(text) : text.length >= 3;
@@ -958,7 +979,14 @@ function Writing({ state, screen, pending, run }: ViewProps) {
                 {t("MostLikely.roundN", { round })}
             </p>
             {team && <p className="text-xl font-bold">{team.name}</p>}
-            {isMyTurn && !(isHangman && screen && !writeHere) ? (
+            {guesser && (
+                <p>
+                    {guesser.id === state.me && !screen
+                        ? t("GuessWord.youWillGuess")
+                        : t("GuessWord.willGuess", { name: guesser.name })}
+                </p>
+            )}
+            {isMyTurn && !(isSecret && screen && !writeHere) ? (
                 <form onSubmit={submit} className="flex w-full flex-col gap-4">
                     <div role="status">
                         <h2>{t("MostLikely.yourTurn")}</h2>
@@ -975,15 +1003,24 @@ function Writing({ state, screen, pending, run }: ViewProps) {
                         value={draft}
                         onChange={(e) => setDraft(e.target.value)}
                         maxLength={
-                            isHangman ? MAX_WORD_LENGTH : MAX_QUESTION_LENGTH
+                            isSecret ? MAX_WORD_LENGTH : MAX_QUESTION_LENGTH
                         }
                         // The word is a secret, and this is the big screen
-                        type={isHangman && screen ? "password" : "text"}
+                        type={isSecret && screen ? "password" : "text"}
                         placeholder={t(texts.addPlaceholder)}
                         autoComplete="off"
                         aria-describedby="turn-question-hint"
                         className="h-14 text-center text-lg md:text-lg"
                     />
+                    {state.kind === "guess_word" && !screen && (
+                        <Button
+                            type="button"
+                            variant="outline"
+                            onClick={() => setDraft(randomWord(locale, draft))}
+                        >
+                            <DicesIcon /> {t("GuessWord.random")}
+                        </Button>
+                    )}
                     <p
                         id="turn-question-hint"
                         className="text-sm text-muted-foreground"

@@ -17,6 +17,7 @@ const TEXTS = {
     },
     never_ever: { title: "NeverEver.title", tagline: "NeverEver.tagline" },
     hangman: { title: "Hangman.title", tagline: "Hangman.tagline" },
+    guess_word: { title: "GuessWord.title", tagline: "GuessWord.tagline" },
 } as const;
 
 export default function GameHome({ kind }: { kind: GameKind }) {
