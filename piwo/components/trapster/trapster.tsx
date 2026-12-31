@@ -502,7 +502,7 @@ function GameOver({
     return (
         <section className="flex flex-col items-center gap-6 text-center">
             <TrophyIcon className="size-20 text-amber-500" />
-            <h1 className="max-w-full text-5xl break-words">
+            <h1 className="max-w-full text-5xl! break-words">
                 {winners.map((p) => p.name).join(" & ")}
             </h1>
             <p className="text-lg">

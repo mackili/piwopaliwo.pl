@@ -11,6 +11,7 @@ import {
     SailboatIcon,
     TerminalIcon,
     VolleyballIcon,
+    VoteIcon,
 } from "lucide-react";
 
 export interface MenuItem {
@@ -87,6 +88,13 @@ export const menuItems: MainMenuItem[] = [
                 link: "/apps/beercounter",
                 status: "active",
                 icon: BeerIcon,
+            },
+            {
+                description: "NavMenu.mostLikely_description",
+                id: "NavMenu.mostLikely",
+                link: "/apps/most-likely",
+                icon: VoteIcon,
+                status: "active",
             },
             {
                 description: "NavMenu.trapster_description",
