@@ -180,6 +180,22 @@ const translations = {
         reveal: "Show the word",
         finalHint:
             "A point for each letter guessed, and 3 for a word nobody solved",
+        teams: "Teams",
+        teamsHint:
+            "Optional. Create a team or join one. The teams take turns making up the words, and anyone can pick a letter when their team is guessing.",
+        newTeam: "New team",
+        teamPlaceholder: "e.g. Night Shift",
+        createTeam: "Create",
+        teamTaken: "There's already a team with this name.",
+        joinTeam: "Join",
+        leaveTeam: "Leave",
+        clearTeams: "Play without teams",
+        noTeam:
+            "Without a team: {names}. They'll be put in the smallest teams at the start.",
+        needTwoTeams: "You need one more team",
+        yourTeamGuess: "Your team is guessing! Pick a letter",
+        yourTeamWord: "This is your team's word. No hints!",
+        players: "Players",
     },
     Trapster: {
         tagline:

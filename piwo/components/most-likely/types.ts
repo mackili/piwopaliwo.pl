@@ -11,6 +11,14 @@ const PlayerSchema = z.object({
     /** Null unless the host turned on showing who voted for whom */
     voters: z.array(z.string()).nullable(),
     total: z.number(),
+    /** Only in hangman, and only if there are teams */
+    teamId: z.string().nullish(),
+});
+
+const TeamSchema = z.object({
+    id: z.string(),
+    name: z.string(),
+    total: z.number(),
 });
 
 const GameKindSchema = z.enum(["most_likely", "never_ever", "hangman"]);
@@ -60,6 +68,8 @@ export const GameStateSchema = z.discriminatedUnion("member", [
                 ),
                 maxMisses: z.number(),
                 guesserId: z.string().nullable(),
+                /** With teams, anyone in this one can guess */
+                guesserTeamId: z.string().nullable(),
             })
             .optional(),
         queueCount: z.number(),
@@ -67,6 +77,8 @@ export const GameStateSchema = z.discriminatedUnion("member", [
         myQueue: z.array(z.object({ id: z.string(), text: z.string() })),
         myVote: z.string().nullable(),
         players: z.array(PlayerSchema),
+        /** Only hangman has teams */
+        teams: z.array(TeamSchema).default([]),
     }),
 ]);
 

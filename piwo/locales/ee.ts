@@ -175,6 +175,22 @@ export default {
         reveal: "Näita sõna",
         finalHint:
             "Punkt iga arvatud tähe eest ja 3 sõna eest, mida keegi ei arvanud",
+        teams: "Meeskonnad",
+        teamsHint:
+            "Vabatahtlik. Loo meeskond või liitu mõnega. Meeskonnad mõtlevad kordamööda sõnu välja ja kui sinu meeskond arvab, võib tähe valida igaüks teist.",
+        newTeam: "Uus meeskond",
+        teamPlaceholder: "nt Öövahetus",
+        createTeam: "Loo",
+        teamTaken: "Sellise nimega meeskond on juba olemas.",
+        joinTeam: "Liitu",
+        leaveTeam: "Lahku",
+        clearTeams: "Mängi ilma meeskondadeta",
+        noTeam:
+            "Ilma meeskonnata: {names}. Alguses pannakse nad väikseimatesse meeskondadesse.",
+        needTwoTeams: "Vaja on veel üht meeskonda",
+        yourTeamGuess: "Sinu meeskond arvab! Vali täht",
+        yourTeamWord: "See on sinu meeskonna sõna. Ära vihja!",
+        players: "Mängijad",
     },
     Trapster: {
         tagline:

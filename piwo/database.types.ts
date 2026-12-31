@@ -2317,13 +2317,22 @@ export type Database = {
         Args: { p_code: string; p_did: boolean; p_round: number }
         Returns: undefined
       }
+      wml_clear_teams: { Args: { p_code: string }; Returns: undefined }
       wml_create: { Args: { p_kind?: string }; Returns: string }
+      wml_create_team: {
+        Args: { p_code: string; p_name: string }
+        Returns: undefined
+      }
       wml_end: { Args: { p_code: string }; Returns: undefined }
       wml_guess: {
         Args: { p_code: string; p_letter: string; p_round: number }
         Returns: undefined
       }
       wml_join: { Args: { p_code: string }; Returns: undefined }
+      wml_join_team: {
+        Args: { p_code: string; p_team_id?: string }
+        Returns: undefined
+      }
       wml_leave: {
         Args: { p_code: string; p_user_id?: string }
         Returns: undefined

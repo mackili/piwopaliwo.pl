@@ -24,6 +24,7 @@ import { prompts } from "./prompts";
 import { GAME_PATHS, GameKind, MemberState, Player } from "./types";
 import { Hangman, isValidWord, MAX_WORD_LENGTH } from "./hangman";
 import { PRIMARY, Run, ViewProps } from "./shared";
+import { Teams } from "./teams";
 import { useGame } from "./use-game";
 
 const READY_MADE_OPTIONS = [0, 5, 10, 20] as const;
@@ -288,6 +289,7 @@ function Lobby({
     const active = state.players.filter((p) => p.active);
     const isPlaying = active.some((p) => p.id === state.me);
     const { turnMode } = state;
+    const needsTeam = state.teams.length === 1;
     const hasQuestions = turnMode || readyMade > 0 || state.queueCount > 0;
     const hasTurnSetting = state.kind === "most_likely";
     const joinUrl = `${window.location.origin}/${locale}${GAME_PATHS[state.kind]}/${code}`;
@@ -377,6 +379,14 @@ function Lobby({
                     </ul>
                 </section>
                 {!turnMode && questions}
+                {state.kind === "hangman" && (
+                    <Teams
+                        state={state}
+                        screen={screen}
+                        pending={pending}
+                        run={run}
+                    />
+                )}
                 {turnMode && (!hasTurnSetting || !state.isHost) && (
                     <p>{t(TEXTS[state.kind].turnModeHint)}</p>
                 )}
@@ -462,7 +472,10 @@ function Lobby({
                         <Button
                             className={PRIMARY}
                             disabled={
-                                pending || active.length < 2 || !hasQuestions
+                                pending ||
+                                active.length < 2 ||
+                                !hasQuestions ||
+                                needsTeam
                             }
                             onClick={() =>
                                 run((s) =>
@@ -480,12 +493,14 @@ function Lobby({
                         >
                             {t("MostLikely.start")}
                         </Button>
-                        {(active.length < 2 || !hasQuestions) && (
+                        {(active.length < 2 || !hasQuestions || needsTeam) && (
                             <p className="text-center text-sm text-muted-foreground">
                                 {t(
                                     active.length < 2
                                         ? "MostLikely.needTwo"
-                                        : "MostLikely.needQuestions",
+                                        : needsTeam
+                                          ? "Hangman.needTwoTeams"
+                                          : "MostLikely.needQuestions",
                                 )}
                             </p>
                         )}
@@ -917,6 +932,7 @@ function Writing({ state, screen, pending, run }: ViewProps) {
         : trimQuestion(draft, start);
     const isValid = isHangman ? isValidWord(text) : text.length >= 3;
     const author = state.players.find((p) => p.id === state.turnUserId);
+    const team = state.teams.find((x) => x.id === author?.teamId);
 
     const isMyTurn = state.turnUserId === state.me;
 
@@ -941,6 +957,7 @@ function Writing({ state, screen, pending, run }: ViewProps) {
             <p className="text-muted-foreground">
                 {t("MostLikely.roundN", { round })}
             </p>
+            {team && <p className="text-xl font-bold">{team.name}</p>}
             {isMyTurn && !(isHangman && screen && !writeHere) ? (
                 <form onSubmit={submit} className="flex w-full flex-col gap-4">
                     <div role="status">
@@ -1200,6 +1217,7 @@ function Finished({
 }: ViewProps & { home: string }) {
     const t = useI18n();
     const ranking = [...state.players].sort((a, b) => b.total - a.total);
+    const teams = [...state.teams].sort((a, b) => b.total - a.total);
     return (
         <section className="mx-auto flex w-full max-w-2xl flex-col items-center gap-6">
             <h1 className={cn("text-center", !screen && "text-5xl!")}>
@@ -1208,6 +1226,43 @@ function Finished({
             <p className="text-muted-foreground">
                 {t(TEXTS[state.kind].finalHint)}
             </p>
+            {teams.length > 0 && (
+                <ol
+                    aria-label={t("Hangman.teams")}
+                    className="flex w-full flex-col gap-2"
+                >
+                    {teams.map((team, i) => (
+                        <li
+                            key={team.id}
+                            className={cn(
+                                "flex items-center gap-4 rounded-xl border-2 p-3",
+                                team.total > 0 &&
+                                    team.total === teams[0].total &&
+                                    "border-amber-400 bg-amber-400/30",
+                            )}
+                        >
+                            <span className="w-6 text-center tabular-nums">
+                                {i + 1}
+                            </span>
+                            <span className="min-w-0 flex-1">
+                                <span className="block text-xl font-bold break-words">
+                                    {team.name}
+                                </span>
+                                <span className="block text-sm">
+                                    {state.players
+                                        .filter((p) => p.teamId === team.id)
+                                        .map((p) => p.name)
+                                        .join(", ")}
+                                </span>
+                            </span>
+                            <span className="text-3xl font-black tabular-nums">
+                                {team.total}
+                            </span>
+                        </li>
+                    ))}
+                </ol>
+            )}
+            {teams.length > 0 && <h3>{t("Hangman.players")}</h3>}
             <ol className="flex w-full flex-col gap-2">
                 {ranking.map((p, i) => (
                     <li

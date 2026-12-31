@@ -176,6 +176,22 @@ export default {
         reveal: "Ukázat slovo",
         finalHint:
             "Bod za každé uhodnuté písmeno a 3 za slovo, které nikdo neuhodl",
+        teams: "Týmy",
+        teamsHint:
+            "Nepovinné. Založ tým, nebo se k nějakému přidej. Týmy se střídají ve vymýšlení slov, a když tvůj tým hádá, může písmeno vybrat kdokoli z něj.",
+        newTeam: "Nový tým",
+        teamPlaceholder: "např. Noční směna",
+        createTeam: "Založit",
+        teamTaken: "Tým s tímto názvem už existuje.",
+        joinTeam: "Přidat se",
+        leaveTeam: "Odejít",
+        clearTeams: "Hrát bez týmů",
+        noTeam:
+            "Bez týmu: {names}. Na začátku se dostanou do nejmenších týmů.",
+        needTwoTeams: "Je potřeba ještě jeden tým",
+        yourTeamGuess: "Hádá tvůj tým! Vyber písmeno",
+        yourTeamWord: "Tohle je slovo tvého týmu. Nenapovídej!",
+        players: "Hráči",
     },
     Trapster: {
         tagline:

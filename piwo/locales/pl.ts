@@ -168,6 +168,22 @@ const translations = {
         reveal: "Pokaż hasło",
         finalHint:
             "Punkt za każdą trafioną literę i 3 za hasło, którego nikt nie zgadł",
+        teams: "Zespoły",
+        teamsHint:
+            "Nieobowiązkowe. Załóż zespół albo dołącz do istniejącego. Zespoły na zmianę wymyślają hasła, a litery może wybierać każdy, gdy zgaduje jego zespół.",
+        newTeam: "Nowy zespół",
+        teamPlaceholder: "np. Nocna Zmiana",
+        createTeam: "Załóż",
+        teamTaken: "Jest już zespół o tej nazwie.",
+        joinTeam: "Dołącz",
+        leaveTeam: "Opuść",
+        clearTeams: "Graj bez zespołów",
+        noTeam:
+            "Bez zespołu: {names}. Na starcie trafią do najmniejszych zespołów.",
+        needTwoTeams: "Potrzebny jest jeszcze drugi zespół",
+        yourTeamGuess: "Zgaduje Twój zespół! Wybierz literę",
+        yourTeamWord: "To hasło Twojego zespołu. Nie podpowiadaj!",
+        players: "Gracze",
     },
     Trapster: {
         tagline:

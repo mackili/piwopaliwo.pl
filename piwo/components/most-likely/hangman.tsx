@@ -39,7 +39,7 @@ const PARTS = [
 
 export function Hangman({ state, screen, pending, run }: ViewProps) {
     const t = useI18n();
-    const { code, round, hangman } = state;
+    const { code, round, hangman, teams } = state;
     const isOver = state.status === "results";
     const guesses = hangman?.guesses ?? [];
     const misses = guesses.filter((g) => !g.hit).length;
@@ -50,7 +50,21 @@ export function Hangman({ state, screen, pending, run }: ViewProps) {
     const nameOf = (id?: string | null) =>
         state.players.find((p) => p.id === id)?.name ?? "?";
     const guesserId = hangman?.guesserId;
-    const myTurn = !isOver && guesserId === state.me;
+    const me = state.players.find((p) => p.id === state.me && p.active);
+    const author = state.players.find((p) => p.id === state.turnUserId);
+    const teamName = (id?: string | null) =>
+        teams.find((team) => team.id === id)?.name;
+    const guessingTeam = teamName(hangman?.guesserTeamId);
+    const authorTeam = teamName(author?.teamId);
+    const hasTeams = teams.length > 0;
+    const myTurn =
+        !isOver &&
+        (hasTeams
+            ? !!me?.teamId && me.teamId === hangman?.guesserTeamId
+            : guesserId === state.me);
+    const isMyWord =
+        state.turnUserId === state.me ||
+        (!!me?.teamId && me.teamId === author?.teamId);
 
     function guess(letter: string) {
         if (!myTurn || pending || guesses.some((g) => g.letter === letter)) {
@@ -155,17 +169,26 @@ export function Hangman({ state, screen, pending, run }: ViewProps) {
                             ? t("Hangman.hanged")
                             : isSolved
                               ? t("Hangman.solved", {
-                                    name: nameOf(state.turnUserId),
+                                    name:
+                                        authorTeam ?? nameOf(state.turnUserId),
                                 })
                               : t("Hangman.givenUp")
                         : myTurn && !screen
-                          ? t("Hangman.yourGuess")
-                          : t("Hangman.guessing", { name: nameOf(guesserId) })}
+                          ? t(
+                                hasTeams
+                                    ? "Hangman.yourTeamGuess"
+                                    : "Hangman.yourGuess",
+                            )
+                          : t("Hangman.guessing", {
+                                name: guessingTeam ?? nameOf(guesserId),
+                            })}
                 </h2>
             </div>
 
-            {!isOver && !screen && state.turnUserId === state.me && (
-                <p>{t("Hangman.yourWord")}</p>
+            {!isOver && !screen && isMyWord && (
+                <p>
+                    {t(hasTeams ? "Hangman.yourTeamWord" : "Hangman.yourWord")}
+                </p>
             )}
 
             {!isOver && (
@@ -218,7 +241,8 @@ export function Hangman({ state, screen, pending, run }: ViewProps) {
                         </Button>
                     ) : (
                         <>
-                            {guesserId && (
+                            {/* With two teams there is nobody to skip to */}
+                            {guesserId && teams.length !== 2 && (
                                 <Button
                                     variant="ghost"
                                     disabled={pending}
