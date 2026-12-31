@@ -10,9 +10,17 @@ import { useCurrentLocale, useI18n } from "@/locales/client";
 import { createClient } from "@/utils/supabase/client";
 import { GAME_PATHS, GameKind } from "./types";
 
+const TEXTS = {
+    most_likely: {
+        title: "MostLikely.title",
+        tagline: "MostLikely.tagline",
+    },
+    never_ever: { title: "NeverEver.title", tagline: "NeverEver.tagline" },
+    hangman: { title: "Hangman.title", tagline: "Hangman.tagline" },
+} as const;
+
 export default function GameHome({ kind }: { kind: GameKind }) {
     const t = useI18n();
-    const isNever = kind === "never_ever";
     const locale = useCurrentLocale();
     const router = useRouter();
     const [code, setCode] = useState("");
@@ -44,12 +52,8 @@ export default function GameHome({ kind }: { kind: GameKind }) {
     return (
         <div className="mx-auto flex w-full max-w-lg flex-col gap-10 px-4 pb-48">
             <div className="space-y-3">
-                <h1 className="text-5xl!">
-                    {t(isNever ? "NeverEver.title" : "MostLikely.title")}
-                </h1>
-                <p className="text-lg">
-                    {t(isNever ? "NeverEver.tagline" : "MostLikely.tagline")}
-                </p>
+                <h1 className="text-5xl!">{t(TEXTS[kind].title)}</h1>
+                <p className="text-lg">{t(TEXTS[kind].tagline)}</p>
             </div>
             <form onSubmit={join} className="flex flex-col gap-3">
                 <Label htmlFor="room-code">{t("MostLikely.codeLabel")}</Label>

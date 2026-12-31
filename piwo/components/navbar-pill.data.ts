@@ -13,6 +13,7 @@ import {
     VolleyballIcon,
     VoteIcon,
     HandIcon,
+    WholeWordIcon,
 } from "lucide-react";
 
 export interface MenuItem {
@@ -67,6 +68,13 @@ export const menuItems: MainMenuItem[] = [
                 id: "NavMenu.neverEver",
                 link: "/games/never-ever",
                 icon: HandIcon,
+                status: "active",
+            },
+            {
+                description: "NavMenu.hangman_description",
+                id: "NavMenu.hangman",
+                link: "/games/hangman",
+                icon: WholeWordIcon,
                 status: "active",
             },
             {

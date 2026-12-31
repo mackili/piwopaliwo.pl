@@ -15,6 +15,9 @@ export default {
         neverEver: "Ma ei ole kunagi",
         neverEver_description:
             "Lõpetage kordamööda lause ja vaadake, kes peab jooma",
+        hangman: "Poomismäng",
+        hangman_description:
+            "Mõelge välja salajasi sõnu ja arvake neid tähthaaval",
         trapster: "Trapster",
         trapster_description:
             "Arva ära Poola trash-räpi aasta ja ehita ajajoon",
@@ -146,6 +149,32 @@ export default {
         resultTitle: "Jooge!",
         nobody: "Keegi pole seda teinud",
         finalHint: "Kui palju neist asjadest igaüks teinud on",
+    },
+    Hangman: {
+        title: "Poomismäng",
+        tagline:
+            "Üks mängija mõtleb välja salajase sõna ja teised arvavad seda tähthaaval. Arvati ära? Joob autor. Poodud? Joovad arvajad.",
+        word: "Salajane sõna",
+        orVisit: "või ava piwopaliwo.pl ja sisesta kood mängus „Poomismäng”",
+        addPlaceholder: "nt kõrts",
+        turnModeHint:
+            "Mängijad mõtlevad kordamööda välja salajase sõna ja teised arvavad igaüks ühe tähe. Kui sõna arvatakse ära, joob autor. Kui ei, joovad arvajad. Mäng kestab, kuni korraldaja selle lõpetab.",
+        yourTurnHint:
+            "3 kuni 40 märki, võib olla ka mitu sõna. Täpid ei loe: A avab ka Ä.",
+        writing: "{name} mõtleb sõna välja…",
+        submit: "Las arvavad",
+        writeHere: "Kirjuta sellel ekraanil",
+        guessing: "Arvab {name}",
+        yourGuess: "Sinu kord! Vali täht",
+        yourWord: "See on sinu sõna. Ära vihja!",
+        misses: "Vead: {n}/{max}",
+        solved: "Arvatud! Joob {name}",
+        hanged: "Poodud! Joovad arvajad",
+        givenUp: "Sõna avaldati",
+        skipGuesser: "Jäta arvaja vahele",
+        reveal: "Näita sõna",
+        finalHint:
+            "Punkt iga arvatud tähe eest ja 3 sõna eest, mida keegi ei arvanud",
     },
     Trapster: {
         tagline:

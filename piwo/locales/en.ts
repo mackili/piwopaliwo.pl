@@ -15,6 +15,9 @@ const translations = {
         neverEver: "Never have I ever",
         neverEver_description:
             "Take turns finishing the sentence and see who has to drink",
+        hangman: "Hangman",
+        hangman_description:
+            "Make up secret words and guess them letter by letter",
         trapster: "Trapster",
         trapster_description:
             "Guess the year of Polish trash rap and build a timeline",
@@ -150,6 +153,33 @@ const translations = {
         resultTitle: "Drink up!",
         nobody: "Nobody has done it",
         finalHint: "How many of these things everyone has done",
+    },
+    Hangman: {
+        title: "Hangman",
+        tagline:
+            "One player makes up a secret word, and the others guess it letter by letter. Solved? The author drinks. Hanged? The guessers drink.",
+        word: "Secret word",
+        orVisit:
+            "or go to piwopaliwo.pl and enter the code in the “Hangman” game",
+        addPlaceholder: "e.g. bartender",
+        turnModeHint:
+            "Players take turns making up a secret word, and the others guess one letter each. If it's solved, the author drinks. If not, the guessers do. The game goes on until the host ends it.",
+        yourTurnHint:
+            "3 to 40 characters, and it can be a few words. Accents don't count: A also uncovers Ą.",
+        writing: "{name} is making up a word…",
+        submit: "Let them guess",
+        writeHere: "Type on this screen",
+        guessing: "{name} is guessing",
+        yourGuess: "Your turn! Pick a letter",
+        yourWord: "This is your word. No hints!",
+        misses: "Mistakes: {n} of {max}",
+        solved: "Solved! {name} drinks",
+        hanged: "Hanged! The guessers drink",
+        givenUp: "The word was revealed",
+        skipGuesser: "Skip this guesser",
+        reveal: "Show the word",
+        finalHint:
+            "A point for each letter guessed, and 3 for a word nobody solved",
     },
     Trapster: {
         tagline:

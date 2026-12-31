@@ -15,6 +15,9 @@ const translations = {
         neverEver: "Nigdy przenigdy",
         neverEver_description:
             "Dokończcie zdanie „Nigdy przenigdy nie…” i zobaczcie, kto pije",
+        hangman: "Wisielec",
+        hangman_description:
+            "Wymyślajcie tajne hasła i zgadujcie je litera po literze",
         trapster: "Trapster",
         trapster_description:
             "Zgadnij rok polskiego trash rapu i ułóż oś czasu",
@@ -139,6 +142,32 @@ const translations = {
         resultTitle: "Pijecie!",
         nobody: "Nikt tego nie robił",
         finalHint: "Ile rzeczy z tej gry kto robił",
+    },
+    Hangman: {
+        title: "Wisielec",
+        tagline:
+            "Jedna osoba wymyśla tajne hasło, reszta zgaduje litery po kolei. Zgadnięte? Pije autor. Wisi? Piją zgadujący.",
+        word: "Tajne hasło",
+        orVisit: "albo wejdź na piwopaliwo.pl i wpisz kod w grze „Wisielec”",
+        addPlaceholder: "np. polewaczka",
+        turnModeHint:
+            "Po kolei każdy wymyśla tajne hasło, a reszta zgaduje po jednej literze. Zgadnięte hasło: pije autor. Wisielec: piją zgadujący. Gra trwa, aż host ją zakończy.",
+        yourTurnHint:
+            "Od 3 do 40 znaków, może być kilka słów. Ogonki się nie liczą: A odkrywa też Ą.",
+        writing: "{name} wymyśla hasło…",
+        submit: "Niech zgadują",
+        writeHere: "Wpisz na tym ekranie",
+        guessing: "Zgaduje {name}",
+        yourGuess: "Twoja kolej! Wybierz literę",
+        yourWord: "To Twoje hasło. Nie podpowiadaj!",
+        misses: "Błędy: {n} z {max}",
+        solved: "Zgadnięte! Pije {name}",
+        hanged: "Wisi! Piją zgadujący",
+        givenUp: "Hasło odkryte",
+        skipGuesser: "Pomiń zgadującego",
+        reveal: "Pokaż hasło",
+        finalHint:
+            "Punkt za każdą trafioną literę i 3 za hasło, którego nikt nie zgadł",
     },
     Trapster: {
         tagline:
