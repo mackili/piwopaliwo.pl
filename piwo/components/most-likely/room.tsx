@@ -22,27 +22,48 @@ import { UserAvatar } from "@/components/user-avatar";
 import { useCurrentLocale, useI18n } from "@/locales/client";
 import { prompts } from "./prompts";
 import { GAME_PATHS, GameKind, MemberState, Player } from "./types";
+import { Hangman, isValidWord, MAX_WORD_LENGTH } from "./hangman";
+import { PRIMARY, Run, ViewProps } from "./shared";
+import { Teams } from "./teams";
 import { useGame } from "./use-game";
 
 const READY_MADE_OPTIONS = [0, 5, 10, 20] as const;
 const MAX_QUESTION_LENGTH = 140;
 const MAX_QUEUED = 20;
-const PRIMARY =
-    "bg-amber-400 font-bold text-black hover:bg-amber-300 h-12 px-8 text-base";
 
-type Supabase = ReturnType<typeof useGame>["supabase"];
-/** Runs a wml_* call, reports an error and refreshes the state. */
-type Run = (
-    call: (supabase: Supabase) => PromiseLike<{ error: unknown }>,
-) => Promise<boolean>;
-
-interface ViewProps {
-    state: MemberState;
-    screen: boolean;
-    pending: boolean;
-    run: Run;
-}
-
+/** What differs between the games in the views that they share. */
+const TEXTS = {
+    most_likely: {
+        start: "MostLikely.whoIs",
+        orVisit: "MostLikely.orVisit",
+        turnModeHint: "MostLikely.turnModeHint",
+        addPlaceholder: "MostLikely.addPlaceholder",
+        yourTurnHint: "MostLikely.yourTurnHint",
+        writing: "MostLikely.writing",
+        submit: "MostLikely.submitQuestion",
+        finalHint: "MostLikely.finalHint",
+    },
+    never_ever: {
+        start: "NeverEver.whoIs",
+        orVisit: "NeverEver.orVisit",
+        turnModeHint: "NeverEver.turnModeHint",
+        addPlaceholder: "NeverEver.addPlaceholder",
+        yourTurnHint: "NeverEver.yourTurnHint",
+        writing: "NeverEver.writing",
+        submit: "MostLikely.submitQuestion",
+        finalHint: "NeverEver.finalHint",
+    },
+    hangman: {
+        start: "Hangman.word",
+        orVisit: "Hangman.orVisit",
+        turnModeHint: "Hangman.turnModeHint",
+        addPlaceholder: "Hangman.addPlaceholder",
+        yourTurnHint: "Hangman.yourTurnHint",
+        writing: "Hangman.writing",
+        submit: "Hangman.submit",
+        finalHint: "Hangman.finalHint",
+    },
+} as const;
 /**
  * The phone view and the big screen (`screen`) of a game. Both have the host's
  * controls, so one device is enough to host and play.
@@ -159,6 +180,8 @@ export default function Room({
                 <Finished {...view} home={home} />
             ) : state.status === "writing" ? (
                 <Writing key={state.round} {...view} />
+            ) : state.kind === "hangman" ? (
+                <Hangman key={state.round} {...view} />
             ) : (
                 <>
                     <Round key={state.round} {...view} />
@@ -266,8 +289,9 @@ function Lobby({
     const active = state.players.filter((p) => p.active);
     const isPlaying = active.some((p) => p.id === state.me);
     const { turnMode } = state;
+    const needsTeam = state.teams.length === 1;
     const hasQuestions = turnMode || readyMade > 0 || state.queueCount > 0;
-    const isNever = state.kind === "never_ever";
+    const hasTurnSetting = state.kind === "most_likely";
     const joinUrl = `${window.location.origin}/${locale}${GAME_PATHS[state.kind]}/${code}`;
 
     const invite = (
@@ -298,11 +322,7 @@ function Lobby({
                     </div>
                     <p className="font-bold">{t("MostLikely.scan")}</p>
                     <p className="max-w-xs text-sm text-muted-foreground">
-                        {t(
-                            isNever
-                                ? "NeverEver.orVisit"
-                                : "MostLikely.orVisit",
-                        )}
+                        {t(TEXTS[state.kind].orVisit)}
                     </p>
                 </>
             )}
@@ -359,14 +379,16 @@ function Lobby({
                     </ul>
                 </section>
                 {!turnMode && questions}
-                {turnMode && (isNever || !state.isHost) && (
-                    <p>
-                        {t(
-                            isNever
-                                ? "NeverEver.turnModeHint"
-                                : "MostLikely.turnModeHint",
-                        )}
-                    </p>
+                {state.kind === "hangman" && (
+                    <Teams
+                        state={state}
+                        screen={screen}
+                        pending={pending}
+                        run={run}
+                    />
+                )}
+                {turnMode && (!hasTurnSetting || !state.isHost) && (
+                    <p>{t(TEXTS[state.kind].turnModeHint)}</p>
                 )}
                 {!state.isHost ? (
                     <p className="text-lg">{t("MostLikely.waitingForHost")}</p>
@@ -385,7 +407,7 @@ function Lobby({
                                 )
                             }
                         />
-                        {!isNever && (
+                        {hasTurnSetting && (
                             <>
                                 <Option
                                     id="turn-mode"
@@ -450,7 +472,10 @@ function Lobby({
                         <Button
                             className={PRIMARY}
                             disabled={
-                                pending || active.length < 2 || !hasQuestions
+                                pending ||
+                                active.length < 2 ||
+                                !hasQuestions ||
+                                needsTeam
                             }
                             onClick={() =>
                                 run((s) =>
@@ -468,12 +493,14 @@ function Lobby({
                         >
                             {t("MostLikely.start")}
                         </Button>
-                        {(active.length < 2 || !hasQuestions) && (
+                        {(active.length < 2 || !hasQuestions || needsTeam) && (
                             <p className="text-center text-sm text-muted-foreground">
                                 {t(
                                     active.length < 2
                                         ? "MostLikely.needTwo"
-                                        : "MostLikely.needQuestions",
+                                        : needsTeam
+                                          ? "Hangman.needTwoTeams"
+                                          : "MostLikely.needQuestions",
                                 )}
                             </p>
                         )}
@@ -896,10 +923,18 @@ function Writing({ state, screen, pending, run }: ViewProps) {
     const t = useI18n();
     const [draft, setDraft] = useState("");
     const { code, round } = state;
-    const isNever = state.kind === "never_ever";
-    const start = t(isNever ? "NeverEver.whoIs" : "MostLikely.whoIs");
-    const text = trimQuestion(draft, start);
+    const [writeHere, setWriteHere] = useState(false);
+    const texts = TEXTS[state.kind];
+    const isHangman = state.kind === "hangman";
+    const start = t(texts.start);
+    const text = isHangman
+        ? draft.trim().normalize("NFC")
+        : trimQuestion(draft, start);
+    const isValid = isHangman ? isValidWord(text) : text.length >= 3;
     const author = state.players.find((p) => p.id === state.turnUserId);
+    const team = state.teams.find((x) => x.id === author?.teamId);
+
+    const isMyTurn = state.turnUserId === state.me;
 
     function submit(e: React.FormEvent) {
         e.preventDefault();
@@ -922,7 +957,8 @@ function Writing({ state, screen, pending, run }: ViewProps) {
             <p className="text-muted-foreground">
                 {t("MostLikely.roundN", { round })}
             </p>
-            {state.turnUserId === state.me ? (
+            {team && <p className="text-xl font-bold">{team.name}</p>}
+            {isMyTurn && !(isHangman && screen && !writeHere) ? (
                 <form onSubmit={submit} className="flex w-full flex-col gap-4">
                     <div role="status">
                         <h2>{t("MostLikely.yourTurn")}</h2>
@@ -938,12 +974,12 @@ function Writing({ state, screen, pending, run }: ViewProps) {
                         autoFocus
                         value={draft}
                         onChange={(e) => setDraft(e.target.value)}
-                        maxLength={MAX_QUESTION_LENGTH}
-                        placeholder={t(
-                            isNever
-                                ? "NeverEver.addPlaceholder"
-                                : "MostLikely.addPlaceholder",
-                        )}
+                        maxLength={
+                            isHangman ? MAX_WORD_LENGTH : MAX_QUESTION_LENGTH
+                        }
+                        // The word is a secret, and this is the big screen
+                        type={isHangman && screen ? "password" : "text"}
+                        placeholder={t(texts.addPlaceholder)}
                         autoComplete="off"
                         aria-describedby="turn-question-hint"
                         className="h-14 text-center text-lg md:text-lg"
@@ -952,18 +988,14 @@ function Writing({ state, screen, pending, run }: ViewProps) {
                         id="turn-question-hint"
                         className="text-sm text-muted-foreground"
                     >
-                        {t(
-                            isNever
-                                ? "NeverEver.yourTurnHint"
-                                : "MostLikely.yourTurnHint",
-                        )}
+                        {t(texts.yourTurnHint)}
                     </p>
                     <Button
                         type="submit"
                         className={PRIMARY}
-                        disabled={pending || text.length < 3}
+                        disabled={pending || !isValid}
                     >
-                        {t("MostLikely.submitQuestion")}
+                        {t(texts.submit)}
                     </Button>
                 </form>
             ) : (
@@ -983,16 +1015,19 @@ function Writing({ state, screen, pending, run }: ViewProps) {
                                 screen && "text-4xl! md:text-6xl!",
                             )}
                         >
-                            {t(
-                                isNever
-                                    ? "NeverEver.writing"
-                                    : "MostLikely.writing",
-                                {
-                                    name: author?.name ?? "?",
-                                },
-                            )}
+                            {t(texts.writing, {
+                                name: author?.name ?? "?",
+                            })}
                         </h2>
                     </div>
+                    {isMyTurn && (
+                        <Button
+                            variant="outline"
+                            onClick={() => setWriteHere(true)}
+                        >
+                            {t("Hangman.writeHere")}
+                        </Button>
+                    )}
                 </>
             )}
             {state.isHost && (
@@ -1182,18 +1217,52 @@ function Finished({
 }: ViewProps & { home: string }) {
     const t = useI18n();
     const ranking = [...state.players].sort((a, b) => b.total - a.total);
+    const teams = [...state.teams].sort((a, b) => b.total - a.total);
     return (
         <section className="mx-auto flex w-full max-w-2xl flex-col items-center gap-6">
             <h1 className={cn("text-center", !screen && "text-5xl!")}>
                 {t("MostLikely.finalTitle")}
             </h1>
             <p className="text-muted-foreground">
-                {t(
-                    state.kind === "never_ever"
-                        ? "NeverEver.finalHint"
-                        : "MostLikely.finalHint",
-                )}
+                {t(TEXTS[state.kind].finalHint)}
             </p>
+            {teams.length > 0 && (
+                <ol
+                    aria-label={t("Hangman.teams")}
+                    className="flex w-full flex-col gap-2"
+                >
+                    {teams.map((team, i) => (
+                        <li
+                            key={team.id}
+                            className={cn(
+                                "flex items-center gap-4 rounded-xl border-2 p-3",
+                                team.total > 0 &&
+                                    team.total === teams[0].total &&
+                                    "border-amber-400 bg-amber-400/30",
+                            )}
+                        >
+                            <span className="w-6 text-center tabular-nums">
+                                {i + 1}
+                            </span>
+                            <span className="min-w-0 flex-1">
+                                <span className="block text-xl font-bold break-words">
+                                    {team.name}
+                                </span>
+                                <span className="block text-sm">
+                                    {state.players
+                                        .filter((p) => p.teamId === team.id)
+                                        .map((p) => p.name)
+                                        .join(", ")}
+                                </span>
+                            </span>
+                            <span className="text-3xl font-black tabular-nums">
+                                {team.total}
+                            </span>
+                        </li>
+                    ))}
+                </ol>
+            )}
+            {teams.length > 0 && <h3>{t("Hangman.players")}</h3>}
             <ol className="flex w-full flex-col gap-2">
                 {ranking.map((p, i) => (
                     <li

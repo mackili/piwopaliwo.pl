@@ -15,6 +15,9 @@ export default {
         neverEver: "Ještě nikdy",
         neverEver_description:
             "Postupně dokončujte větu a zjistěte, kdo musí pít",
+        hangman: "Šibenice",
+        hangman_description:
+            "Vymýšlejte tajná slova a hádejte je písmeno po písmenu",
         trapster: "Trapster",
         trapster_description:
             "Hádej rok polského trash rapu a sestav časovou osu",
@@ -147,6 +150,48 @@ export default {
         resultTitle: "Pijete!",
         nobody: "Nikdo to nedělal",
         finalHint: "Kolik věcí z této hry kdo dělal",
+    },
+    Hangman: {
+        title: "Šibenice",
+        tagline:
+            "Jeden hráč vymyslí tajné slovo a ostatní hádají po písmenech. Uhodnuto? Pije autor. Visí? Pijí hádající.",
+        word: "Tajné slovo",
+        orVisit: "nebo otevři piwopaliwo.pl a zadej kód ve hře „Šibenice“",
+        addPlaceholder: "např. hospoda",
+        turnModeHint:
+            "Hráči postupně vymýšlejí tajná slova a ostatní hádají po jednom písmenu. Když slovo uhodnou, pije autor. Když ne, pijí hádající. Hra trvá, dokud ji hostitel neukončí.",
+        yourTurnHint:
+            "3 až 40 znaků, může to být i víc slov. Háčky a čárky se nepočítají: A odkryje i Á.",
+        writing: "{name} vymýšlí slovo…",
+        submit: "Ať hádají",
+        writeHere: "Napsat na této obrazovce",
+        guessing: "Hádá {name}",
+        yourGuess: "Jsi na řadě! Vyber písmeno",
+        yourWord: "Tohle je tvoje slovo. Nenapovídej!",
+        misses: "Chyby: {n} z {max}",
+        solved: "Uhodnuto! Pije {name}",
+        hanged: "Visí! Pijí hádající",
+        givenUp: "Slovo bylo odhaleno",
+        skipGuesser: "Přeskočit hádajícího",
+        reveal: "Ukázat slovo",
+        finalHint:
+            "Bod za každé uhodnuté písmeno a 3 za slovo, které nikdo neuhodl",
+        teams: "Týmy",
+        teamsHint:
+            "Nepovinné. Založ tým, nebo se k nějakému přidej. Týmy se střídají ve vymýšlení slov, a když tvůj tým hádá, může písmeno vybrat kdokoli z něj.",
+        newTeam: "Nový tým",
+        teamPlaceholder: "např. Noční směna",
+        createTeam: "Založit",
+        teamTaken: "Tým s tímto názvem už existuje.",
+        joinTeam: "Přidat se",
+        leaveTeam: "Odejít",
+        clearTeams: "Hrát bez týmů",
+        noTeam:
+            "Bez týmu: {names}. Na začátku se dostanou do nejmenších týmů.",
+        needTwoTeams: "Je potřeba ještě jeden tým",
+        yourTeamGuess: "Hádá tvůj tým! Vyber písmeno",
+        yourTeamWord: "Tohle je slovo tvého týmu. Nenapovídej!",
+        players: "Hráči",
     },
     Trapster: {
         tagline:

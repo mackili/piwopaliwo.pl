@@ -11,16 +11,25 @@ const PlayerSchema = z.object({
     /** Null unless the host turned on showing who voted for whom */
     voters: z.array(z.string()).nullable(),
     total: z.number(),
+    /** Only in hangman, and only if there are teams */
+    teamId: z.string().nullish(),
 });
 
-const GameKindSchema = z.enum(["most_likely", "never_ever"]);
+const TeamSchema = z.object({
+    id: z.string(),
+    name: z.string(),
+    total: z.number(),
+});
 
-/** Both games use the same rooms, see the migrations */
+const GameKindSchema = z.enum(["most_likely", "never_ever", "hangman"]);
+
+/** All these games use the same rooms, see the migrations */
 export type GameKind = z.infer<typeof GameKindSchema>;
 
 export const GAME_PATHS: Record<GameKind, string> = {
     most_likely: "/games/most-likely",
     never_ever: "/games/never-ever",
+    hangman: "/games/hangman",
 };
 
 /** What `wml_state` returns, see supabase/migrations */
@@ -50,11 +59,26 @@ export const GameStateSchema = z.discriminatedUnion("member", [
         turnUserId: z.string().nullable(),
         /** Set when the round's question was written by a player */
         question: z.string().nullable(),
+        hangman: z
+            .object({
+                /** A character each, null while it's hidden */
+                mask: z.array(z.string().nullable()).nullable(),
+                guesses: z.array(
+                    z.object({ letter: z.string(), hit: z.boolean() }),
+                ),
+                maxMisses: z.number(),
+                guesserId: z.string().nullable(),
+                /** With teams, anyone in this one can guess */
+                guesserTeamId: z.string().nullable(),
+            })
+            .optional(),
         queueCount: z.number(),
         /** The user's own questions, everybody else's are a surprise */
         myQueue: z.array(z.object({ id: z.string(), text: z.string() })),
         myVote: z.string().nullable(),
         players: z.array(PlayerSchema),
+        /** Only hangman has teams */
+        teams: z.array(TeamSchema).default([]),
     }),
 ]);
 

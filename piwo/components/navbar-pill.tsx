@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Piwo from "./piwo";
 import { twMerge } from "tailwind-merge";
 import Link, { useLinkStatus } from "next/link";
+import { usePathname } from "next/navigation";
 import { useI18n } from "@/locales/client";
 import { useIsMobile } from "@/hooks/use-mobile";
 import {
@@ -38,8 +39,12 @@ export default function NavBarPill() {
     }, [navMenuItemSize]);
     const t = useI18n();
     const isMobile = useIsMobile();
+    // On phones the open menu would cover the controls of a game
+    const isInGame = /^\/[a-z]{2}\/games\/[^/]+\/./.test(usePathname());
 
     useEffect(() => {
+        setNavOpen(!isInGame);
+        if (isInGame) return;
         let lastScrollY = window.scrollY;
         const controlNavbar = () => {
             const currentScrollY = window.scrollY;
@@ -51,7 +56,7 @@ export default function NavBarPill() {
         };
         window.addEventListener("scroll", controlNavbar);
         return () => window.removeEventListener("scroll", controlNavbar);
-    }, []);
+    }, [isInGame]);
     return (
         <div
             className={twMerge(
