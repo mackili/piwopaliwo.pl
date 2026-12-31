@@ -9,6 +9,9 @@ const translations = {
     toggleTheme: "Zmień styl",
     edit: "Edytuj",
     NavMenu: {
+        trapster: "Trapster",
+        trapster_description:
+            "Zgadnij rok polskiego trash rapu i ułóż oś czasu",
         home: "Strona główna",
         home_description: "Strona główna",
         blog: "Blog",
@@ -30,6 +33,57 @@ const translations = {
         tripPlanner: "Planer wyjazdów",
         tripPlanner_description:
             "Zaplanuj swoją następną przygodę z PiwoPaliwo.pl",
+    },
+    Trapster: {
+        tagline:
+            "Polski trash rap na osi czasu. Słuchasz, zgadujesz rok, zgarniasz kartę.",
+        resume: "Wróć do przerwanej gry",
+        players: "Gracze lub drużyny",
+        defaultName: "Gracz {n}",
+        addPlayer: "Dodaj gracza",
+        removePlayer: "Usuń gracza {n}",
+        target: "Ile kart wygrywa",
+        start: "Odpalaj",
+        rulesTitle: "Zasady",
+        rule1:
+            "Włącz kawałek i wstaw go w odpowiednie miejsce na swojej osi czasu.",
+        rule2:
+            "Dobre miejsce: karta jest Twoja. Znasz też tytuł i wykonawcę: dostajesz piwo.",
+        rule3:
+            "Rywal może postawić piwo i wskazać inne miejsce. Jeśli się pomyliłeś, a on trafił, karta jest jego.",
+        rule4:
+            "Za 1 piwo pominiesz kawałek, a za {price} piwa kupisz kartę bez zgadywania.",
+        spotifyNote:
+            "Muzyka leci ze Spotify. Bez zalogowania usłyszysz krótki fragment. Uwaga: wulgarne teksty.",
+        turn: "Gra {name}",
+        play: "Odtwórz",
+        pause: "Pauza",
+        playerError:
+            "Nie udało się wczytać Spotify. Sprawdź połączenie lub blokadę reklam i odśwież stronę.",
+        playerStuck:
+            "Przeglądarka nie puszcza dźwięku. Pokaż odtwarzacz i włącz go ręcznie. Zobaczysz na nim tytuł, więc niech zrobi to ktoś, kto teraz nie zgaduje.",
+        showPlayer: "Pokaż odtwarzacz",
+        lock: "Zatwierdź",
+        skip: "Pomiń (1 piwo)",
+        buy: "Kup kartę ({price} piwa)",
+        broken: "Nie działa, daj inny",
+        stealTitle: "Ktoś się nie zgadza?",
+        stealHint:
+            "Wybierz gracza, a potem inne miejsce na osi. Próba kosztuje 1 piwo.",
+        reveal: "Sprawdź",
+        correct: "Siadło! Karta wpada na oś.",
+        wrong: "Pudło. Karta przepada.",
+        stolen: "{name} kradnie kartę!",
+        bonus: "Tytuł i wykonawca zgadnięte",
+        next: "Dalej",
+        beers: "Piwa: {n}",
+        timeline: "Oś czasu: {name}",
+        slotBefore: "Przed {year}",
+        slotAfter: "Po {year}",
+        slotBetween: "Między {from} a {to}",
+        won: "Wygrana! Liczba rund: {n}",
+        draw: "Remis! Liczba rund: {n}",
+        playAgain: "Jeszcze raz",
     },
     ScoreTracker: {
         title: "Licznik punktów",

@@ -3,6 +3,7 @@ import { LucideIcon } from "lucide-react";
 import {
     BadgeCentIcon,
     BeerIcon,
+    Disc3Icon,
     EqualApproximatelyIcon,
     Gamepad2Icon,
     HomeIcon,
@@ -86,6 +87,13 @@ export const menuItems: MainMenuItem[] = [
                 link: "/apps/beercounter",
                 status: "active",
                 icon: BeerIcon,
+            },
+            {
+                description: "NavMenu.trapster_description",
+                id: "NavMenu.trapster",
+                link: "/apps/trapster",
+                icon: Disc3Icon,
+                status: "active",
             },
             {
                 id: "NavMenu.tripPlanner",
