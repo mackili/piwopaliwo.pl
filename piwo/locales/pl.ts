@@ -54,12 +54,11 @@ const translations = {
         lobbyTitle: "Dołącz do gry",
         scan: "Zeskanuj kod telefonem",
         orVisit:
-            "albo wejdź na piwopaliwo.pl i wpisz kod w aplikacji „Kto najprędzej”",
+            "albo wejdź na piwopaliwo.pl i wpisz kod w grze „Kto najprędzej”",
         players: "Gracze: {n}",
         waitingForHost: "Czekamy, aż host zacznie grę…",
         iPlay: "Też gram",
         removePlayer: "Usuń gracza {name}",
-        rounds: "Liczba pytań",
         spicy: "Ostre pytania",
         spicyHint: "Dorzuca pytania dla dorosłych",
         revealVoters: "Pokazuj, kto na kogo głosował",
@@ -92,6 +91,18 @@ const translations = {
         newGame: "Wróć do początku",
         resultTitle: "Najwięcej głosów",
         notPlaying: "Nie bierzesz udziału w głosowaniu.",
+        addQuestion: "Dodaj własne pytanie",
+        addPlaceholder: "np. zgubi dziś telefon",
+        add: "Dodaj",
+        queueHint:
+            "Pytania graczy lecą po kolei, od najstarszego. Możesz dodawać je przez całą grę, a autor zostaje anonimowy.",
+        queueCount: "W kolejce: {n}",
+        myQueue: "Twoje pytania w kolejce",
+        removeQuestion: "Usuń pytanie: {text}",
+        tooMany: "Możesz mieć w kolejce najwyżej 20 pytań.",
+        readyMade: "Gotowe pytania",
+        readyMadeHint: "Wchodzą, gdy kolejka pytań graczy jest pusta",
+        needQuestions: "Dodajcie własne pytania albo wybierzcie gotowe",
     },
     Trapster: {
         tagline:

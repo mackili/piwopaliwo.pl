@@ -50,9 +50,17 @@ export const menuItems: MainMenuItem[] = [
     {
         id: "NavMenu.games",
         order: 10,
-        status: "disabled",
+        description: "NavMenu.games_description",
+        status: "active",
         icon: Gamepad2Icon,
         children: [
+            {
+                description: "NavMenu.mostLikely_description",
+                id: "NavMenu.mostLikely",
+                link: "/games/most-likely",
+                icon: VoteIcon,
+                status: "active",
+            },
             {
                 id: "NavMenu.piwopol",
                 icon: BadgeCentIcon,
@@ -88,13 +96,6 @@ export const menuItems: MainMenuItem[] = [
                 link: "/apps/beercounter",
                 status: "active",
                 icon: BeerIcon,
-            },
-            {
-                description: "NavMenu.mostLikely_description",
-                id: "NavMenu.mostLikely",
-                link: "/apps/most-likely",
-                icon: VoteIcon,
-                status: "active",
             },
             {
                 description: "NavMenu.trapster_description",

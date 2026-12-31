@@ -14,6 +14,7 @@ import {
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { UserAvatar } from "@/components/user-avatar";
@@ -22,7 +23,9 @@ import { prompts } from "./prompts";
 import { MemberState, Player } from "./types";
 import { useGame } from "./use-game";
 
-const ROUND_OPTIONS = [5, 10, 15, 20] as const;
+const READY_MADE_OPTIONS = [0, 5, 10, 20] as const;
+const MAX_QUESTION_LENGTH = 140;
+const MAX_QUEUED = 20;
 const PRIMARY =
     "bg-amber-400 font-bold text-black hover:bg-amber-300 h-12 px-8 text-base";
 
@@ -54,8 +57,10 @@ export default function Room({
     const locale = useCurrentLocale();
     const { supabase, state, failed, refresh } = useGame(code);
     const [pending, setPending] = useState(false);
+    // Lives here so that a new round doesn't wipe a half-written question
+    const [draft, setDraft] = useState("");
     const rootRef = useRef<HTMLDivElement>(null);
-    const home = `/${locale}/apps/most-likely`;
+    const home = `/${locale}/games/most-likely`;
 
     const run: Run = async (call) => {
         setPending(true);
@@ -116,6 +121,9 @@ export default function Room({
     }
 
     const view = { state, screen, pending, run };
+    const questions = (
+        <Questions {...view} draft={draft} onDraftChange={setDraft} />
+    );
     return (
         <div
             ref={rootRef}
@@ -132,11 +140,22 @@ export default function Room({
                 </p>
             )}
             {state.status === "lobby" ? (
-                <Lobby {...view} />
+                <Lobby {...view} questions={questions} />
             ) : state.status === "finished" ? (
                 <Finished {...view} home={home} />
             ) : (
-                <Round key={state.round} {...view} />
+                <>
+                    <Round key={state.round} {...view} />
+                    {screen ? (
+                        <p className="text-center text-muted-foreground">
+                            {t("MostLikely.queueCount", {
+                                n: state.queueCount,
+                            })}
+                        </p>
+                    ) : (
+                        questions
+                    )}
+                </>
             )}
             <footer className="flex flex-wrap justify-center gap-2">
                 {screen && (
@@ -215,16 +234,23 @@ function pickPrompts(count: number, spicy: boolean, used: number[]) {
     return pool.slice(0, count).map((p) => p.id);
 }
 
-function Lobby({ state, screen, pending, run }: ViewProps) {
+function Lobby({
+    state,
+    screen,
+    pending,
+    run,
+    questions,
+}: ViewProps & { questions: React.ReactNode }) {
     const t = useI18n();
     const locale = useCurrentLocale();
-    const [rounds, setRounds] = useState<number>(10);
+    const [readyMade, setReadyMade] = useState<number>(10);
     const [spicy, setSpicy] = useState(false);
     const [revealVoters, setRevealVoters] = useState(false);
     const { code } = state;
     const active = state.players.filter((p) => p.active);
     const isPlaying = active.some((p) => p.id === state.me);
-    const joinUrl = `${window.location.origin}/${locale}/apps/most-likely/${code}`;
+    const hasQuestions = readyMade > 0 || state.queueCount > 0;
+    const joinUrl = `${window.location.origin}/${locale}/games/most-likely/${code}`;
 
     const invite = (
         <section className="flex flex-col items-center gap-4 text-center">
@@ -310,6 +336,7 @@ function Lobby({ state, screen, pending, run }: ViewProps) {
                         ))}
                     </ul>
                 </section>
+                {questions}
                 {!state.isHost ? (
                     <p className="text-lg">{t("MostLikely.waitingForHost")}</p>
                 ) : (
@@ -342,19 +369,24 @@ function Lobby({ state, screen, pending, run }: ViewProps) {
                             onChange={setRevealVoters}
                         />
                         <fieldset>
-                            <legend className="mb-2 text-sm font-medium">
-                                {t("MostLikely.rounds")}
+                            <legend className="text-sm font-medium">
+                                {t("MostLikely.readyMade")}
                             </legend>
+                            <p className="mb-2 text-sm text-muted-foreground">
+                                {t("MostLikely.readyMadeHint")}
+                            </p>
                             <div className="grid grid-cols-4 gap-2">
-                                {ROUND_OPTIONS.map((n) => (
+                                {READY_MADE_OPTIONS.map((n) => (
                                     <Button
                                         key={n}
                                         type="button"
                                         variant={
-                                            n === rounds ? "default" : "outline"
+                                            n === readyMade
+                                                ? "default"
+                                                : "outline"
                                         }
-                                        aria-pressed={n === rounds}
-                                        onClick={() => setRounds(n)}
+                                        aria-pressed={n === readyMade}
+                                        onClick={() => setReadyMade(n)}
                                     >
                                         {n}
                                     </Button>
@@ -363,13 +395,17 @@ function Lobby({ state, screen, pending, run }: ViewProps) {
                         </fieldset>
                         <Button
                             className={PRIMARY}
-                            disabled={pending || active.length < 2}
+                            disabled={
+                                pending ||
+                                active.length < 2 ||
+                                !hasQuestions
+                            }
                             onClick={() =>
                                 run((s) =>
                                     s.rpc("wml_start", {
                                         p_code: code,
                                         p_prompt_ids: pickPrompts(
-                                            rounds,
+                                            readyMade,
                                             spicy,
                                             state.usedPromptIds,
                                         ),
@@ -380,15 +416,126 @@ function Lobby({ state, screen, pending, run }: ViewProps) {
                         >
                             {t("MostLikely.start")}
                         </Button>
-                        {active.length < 2 && (
+                        {(active.length < 2 || !hasQuestions) && (
                             <p className="text-center text-sm text-muted-foreground">
-                                {t("MostLikely.needTwo")}
+                                {t(
+                                    active.length < 2
+                                        ? "MostLikely.needTwo"
+                                        : "MostLikely.needQuestions",
+                                )}
                             </p>
                         )}
                     </section>
                 )}
             </div>
         </div>
+    );
+}
+
+/** "Who's most likely to dance?" -> "dance", as the UI adds the rest. */
+function trimQuestion(text: string, start: string) {
+    const question = text.trim().replace(/[\s?]+$/, "");
+    const prefix = start.replace(/…$/, "").toLowerCase();
+    return question.toLowerCase().startsWith(`${prefix} `)
+        ? question.slice(prefix.length).trim()
+        : question;
+}
+
+function Questions({
+    state,
+    screen,
+    pending,
+    run,
+    draft,
+    onDraftChange,
+}: ViewProps & { draft: string; onDraftChange: (draft: string) => void }) {
+    const t = useI18n();
+    const text = trimQuestion(draft, t("MostLikely.whoIs"));
+    const isFull = state.myQueue.length >= MAX_QUEUED;
+
+    async function add(e: React.FormEvent) {
+        e.preventDefault();
+        const added = await run((s) =>
+            s.rpc("wml_add_question", { p_code: state.code, p_text: text }),
+        );
+        if (added) onDraftChange("");
+    }
+
+    return (
+        <section className="flex flex-col gap-3 rounded-xl border p-4">
+            <form onSubmit={add} className="flex flex-col gap-2">
+                <Label htmlFor="new-question">
+                    {t("MostLikely.addQuestion")}
+                </Label>
+                <p aria-hidden className="font-bold">
+                    {t("MostLikely.whoIs")}
+                </p>
+                <div className="flex gap-2">
+                    <Input
+                        id="new-question"
+                        value={draft}
+                        onChange={(e) => onDraftChange(e.target.value)}
+                        maxLength={MAX_QUESTION_LENGTH}
+                        placeholder={t("MostLikely.addPlaceholder")}
+                        autoComplete="off"
+                        aria-describedby="new-question-hint"
+                        className="h-11"
+                    />
+                    <Button
+                        type="submit"
+                        className="h-11"
+                        disabled={pending || isFull || text.length < 3}
+                    >
+                        {t("MostLikely.add")}
+                    </Button>
+                </div>
+                <p
+                    id="new-question-hint"
+                    className="text-sm text-muted-foreground"
+                >
+                    {t(isFull ? "MostLikely.tooMany" : "MostLikely.queueHint")}
+                </p>
+            </form>
+            <p aria-live="polite" className="font-bold">
+                {t("MostLikely.queueCount", { n: state.queueCount })}
+            </p>
+            {/* Everybody can see the big screen, so no spoilers there */}
+            {!screen && state.myQueue.length > 0 && (
+                <ul
+                    aria-label={t("MostLikely.myQueue")}
+                    className="flex flex-col gap-1"
+                >
+                    {state.myQueue.map((q) => (
+                        <li
+                            key={q.id}
+                            className="flex items-center justify-between gap-2 rounded-lg bg-muted pl-3"
+                        >
+                            <span className="min-w-0 break-words">
+                                {q.text}?
+                            </span>
+                            <button
+                                type="button"
+                                disabled={pending}
+                                aria-label={t("MostLikely.removeQuestion", {
+                                    text: q.text,
+                                })}
+                                onClick={() =>
+                                    run((s) =>
+                                        s.rpc("wml_remove_question", {
+                                            p_code: state.code,
+                                            p_question_id: q.id,
+                                        }),
+                                    )
+                                }
+                                className="cursor-pointer p-3"
+                            >
+                                <XIcon className="size-4" />
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+            )}
+        </section>
     );
 }
 
@@ -469,14 +616,14 @@ function Round({ state, screen, pending, run }: ViewProps) {
                 </p>
                 <h2
                     className={cn(
-                        "text-balance normal-case!",
+                        "text-balance break-words normal-case!",
                         screen && "text-4xl! md:text-6xl!",
                     )}
                 >
                     <span className="block text-[0.6em] text-muted-foreground">
                         {t("MostLikely.whoIs")}
                     </span>
-                    {prompt?.[locale]}?
+                    {state.question ?? prompt?.[locale]}?
                 </h2>
             </section>
 

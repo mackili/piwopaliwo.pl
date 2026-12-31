@@ -33,6 +33,11 @@ export const GameStateSchema = z.discriminatedUnion("member", [
         rounds: z.number(),
         promptId: z.number().nullable(),
         usedPromptIds: z.array(z.number()),
+        /** Set when the round's question was written by a player */
+        question: z.string().nullable(),
+        queueCount: z.number(),
+        /** The user's own questions, everybody else's are a surprise */
+        myQueue: z.array(z.object({ id: z.string(), text: z.string() })),
         myVote: z.string().nullable(),
         players: z.array(PlayerSchema),
     }),

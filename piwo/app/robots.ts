@@ -7,6 +7,7 @@ export default function robots(): MetadataRoute.Robots {
             disallow: [
                 "/api/",
                 "/apps/",
+                "/games/",
                 "/auth/",
                 "/settings",
                 "/blog/write/",

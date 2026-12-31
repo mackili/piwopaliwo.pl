@@ -2309,6 +2309,10 @@ export type Database = {
         Args: { p_trip_travel_id: string }
         Returns: Json
       }
+      wml_add_question: {
+        Args: { p_code: string; p_text: string }
+        Returns: undefined
+      }
       wml_create: { Args: never; Returns: string }
       wml_end: { Args: { p_code: string }; Returns: undefined }
       wml_join: { Args: { p_code: string }; Returns: undefined }
@@ -2321,6 +2325,10 @@ export type Database = {
         Returns: undefined
       }
       wml_play_again: { Args: { p_code: string }; Returns: undefined }
+      wml_remove_question: {
+        Args: { p_code: string; p_question_id: string }
+        Returns: undefined
+      }
       wml_reveal: {
         Args: { p_code: string; p_round: number }
         Returns: undefined
