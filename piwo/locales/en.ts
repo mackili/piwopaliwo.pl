@@ -18,6 +18,9 @@ const translations = {
         hangman: "Hangman",
         hangman_description:
             "Make up secret words and guess them letter by letter",
+        guessWord: "Guess the word",
+        guessWord_description:
+            "Everyone knows the word except for one player",
         trapster: "Trapster",
         trapster_description:
             "Guess the year of Polish trash rap and build a timeline",
@@ -196,6 +199,44 @@ const translations = {
         yourTeamGuess: "Your team is guessing! Pick a letter",
         yourTeamWord: "This is your team's word. No hints!",
         players: "Players",
+    },
+    GuessWord: {
+        title: "Guess the word",
+        tagline:
+            "Everyone knows the word except for one player. They ask questions, and the others answer: true or false.",
+        orVisit:
+            "or go to piwopaliwo.pl and enter the code in the “Guess the word” game",
+        turnModeHint:
+            "Players take turns: one makes up a word, and the next one guesses. Everyone but the guesser sees the word and answers their questions. Solved: everyone else drinks. Given up: the guesser drinks. The game goes on until the host ends it.",
+        yourTurnHint:
+            "3 to 40 characters, and it can be a few words. Everyone will see it except for the guesser.",
+        random: "Random word",
+        willGuess: "{name} will be guessing",
+        youWillGuess: "You'll be guessing next!",
+        theWord: "The word",
+        guessing: "{name} is guessing",
+        youGuess: "You're guessing!",
+        askLabel: "Ask a question or guess the word",
+        askPlaceholder: "e.g. Can you eat it?",
+        ask: "Ask",
+        askAloud: "I'm asking out loud",
+        aloud: "Asked out loud",
+        giveUp: "I give up",
+        waitingForAsk: "{name} is thinking of a question…",
+        true: "True",
+        false: "False",
+        split: "Opinions differ",
+        noAnswer: "Waiting for an answer",
+        hit: "Solved!",
+        confirm: "They got the word",
+        peek: "Peek at the word",
+        hide: "Hide the word",
+        asked: "Questions: {n}",
+        endRound: "End the round",
+        solved: "Solved! Everyone drinks except {name}",
+        notSolved: "Not this time! {name} drinks",
+        finalHint:
+            "For each word solved: 3 points within 10 questions, 2 within 20, then 1",
     },
     Trapster: {
         tagline:

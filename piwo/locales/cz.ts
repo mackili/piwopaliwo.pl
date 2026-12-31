@@ -18,6 +18,9 @@ export default {
         hangman: "Šibenice",
         hangman_description:
             "Vymýšlejte tajná slova a hádejte je písmeno po písmenu",
+        guessWord: "Uhodni slovo",
+        guessWord_description:
+            "Slovo znají všichni kromě jednoho hráče",
         trapster: "Trapster",
         trapster_description:
             "Hádej rok polského trash rapu a sestav časovou osu",
@@ -192,6 +195,43 @@ export default {
         yourTeamGuess: "Hádá tvůj tým! Vyber písmeno",
         yourTeamWord: "Tohle je slovo tvého týmu. Nenapovídej!",
         players: "Hráči",
+    },
+    GuessWord: {
+        title: "Uhodni slovo",
+        tagline:
+            "Slovo znají všichni kromě jednoho hráče. Ten se ptá a ostatní odpovídají: pravda, nebo nepravda.",
+        orVisit:
+            "nebo otevři piwopaliwo.pl a zadej kód ve hře „Uhodni slovo“",
+        turnModeHint:
+            "Hráči se střídají: jeden vymyslí slovo a další hádá. Slovo vidí všichni kromě hádajícího a odpovídají na jeho otázky. Uhodnuto: pijí všichni ostatní. Vzdá se: pije sám. Hra trvá, dokud ji hostitel neukončí.",
+        yourTurnHint:
+            "3 až 40 znaků, může to být i víc slov. Uvidí ho všichni kromě hádajícího.",
+        random: "Náhodné slovo",
+        willGuess: "Hádat bude {name}",
+        youWillGuess: "Teď budeš hádat ty!",
+        theWord: "Slovo",
+        guessing: "Hádá {name}",
+        youGuess: "Hádáš ty!",
+        askLabel: "Polož otázku, nebo řekni slovo",
+        askPlaceholder: "např. Dá se to jíst?",
+        ask: "Zeptat se",
+        askAloud: "Ptám se nahlas",
+        aloud: "Otázka nahlas",
+        giveUp: "Vzdávám se",
+        waitingForAsk: "{name} vymýšlí otázku…",
+        true: "Pravda",
+        false: "Nepravda",
+        split: "Názory se liší",
+        noAnswer: "Čeká na odpověď",
+        hit: "Uhodnuto!",
+        confirm: "Slovo je uhodnuté",
+        peek: "Nakouknout na slovo",
+        hide: "Skrýt slovo",
+        asked: "Otázky: {n}",
+        endRound: "Ukončit kolo",
+        solved: "Uhodnuto! Pijí všichni kromě: {name}",
+        notSolved: "Tentokrát ne! Pije {name}",
+        finalHint: "Za uhodnuté slovo: 3 body do 10 otázek, 2 do 20, potom 1",
     },
     Trapster: {
         tagline:

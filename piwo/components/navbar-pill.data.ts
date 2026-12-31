@@ -14,6 +14,7 @@ import {
     VoteIcon,
     HandIcon,
     WholeWordIcon,
+    MessageCircleQuestionIcon,
 } from "lucide-react";
 
 export interface MenuItem {
@@ -75,6 +76,13 @@ export const menuItems: MainMenuItem[] = [
                 id: "NavMenu.hangman",
                 link: "/games/hangman",
                 icon: WholeWordIcon,
+                status: "active",
+            },
+            {
+                description: "NavMenu.guessWord_description",
+                id: "NavMenu.guessWord",
+                link: "/games/guess-word",
+                icon: MessageCircleQuestionIcon,
                 status: "active",
             },
             {

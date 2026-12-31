@@ -2313,6 +2313,22 @@ export type Database = {
         Args: { p_code: string; p_text: string }
         Returns: undefined
       }
+      wml_answer_ask: {
+        Args: { p_ask_id: number; p_code: string; p_is_true: boolean }
+        Returns: undefined
+      }
+      wml_ask: {
+        Args: { p_code: string; p_round: number; p_text?: string }
+        Returns: undefined
+      }
+      wml_give_up: {
+        Args: { p_code: string; p_round: number }
+        Returns: undefined
+      }
+      wml_solve: {
+        Args: { p_code: string; p_round: number }
+        Returns: undefined
+      }
       wml_answer: {
         Args: { p_code: string; p_did: boolean; p_round: number }
         Returns: undefined
