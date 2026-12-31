@@ -5,7 +5,7 @@ import { createClient } from "@/utils/supabase/client";
 import { GameState, GameStateSchema } from "./types";
 
 /** Polling covers for realtime when it's down or a phone has been asleep. */
-const POLL_LIVE_MS = 15_000;
+const POLL_LIVE_MS = 5_000;
 const POLL_OFFLINE_MS = 3_000;
 
 /** `undefined` while loading, `null` when there's no game with this code. */

@@ -8,9 +8,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useCurrentLocale, useI18n } from "@/locales/client";
 import { createClient } from "@/utils/supabase/client";
+import { GAME_PATHS, GameKind } from "./types";
 
-export default function MostLikelyHome() {
+export default function GameHome({ kind }: { kind: GameKind }) {
     const t = useI18n();
+    const isNever = kind === "never_ever";
     const locale = useCurrentLocale();
     const router = useRouter();
     const [code, setCode] = useState("");
@@ -18,7 +20,9 @@ export default function MostLikelyHome() {
 
     async function create() {
         setCreating(true);
-        const { data, error } = await createClient().rpc("wml_create");
+        const { data, error } = await createClient().rpc("wml_create", {
+            p_kind: kind,
+        });
         if (error) {
             console.error(error);
             toast.error(t("MostLikely.actionError"));
@@ -28,20 +32,24 @@ export default function MostLikelyHome() {
         // A phone can't double as the big screen, so it gets the player view
         const isPhone = window.matchMedia("(max-width: 767px)").matches;
         router.push(
-            `/${locale}/games/most-likely/${data}${isPhone ? "" : "/screen"}`,
+            `/${locale}${GAME_PATHS[kind]}/${data}${isPhone ? "" : "/screen"}`,
         );
     }
 
     function join(e: React.FormEvent) {
         e.preventDefault();
-        router.push(`/${locale}/games/most-likely/${code}`);
+        router.push(`/${locale}${GAME_PATHS[kind]}/${code}`);
     }
 
     return (
         <div className="mx-auto flex w-full max-w-lg flex-col gap-10 px-4 pb-48">
             <div className="space-y-3">
-                <h1 className="text-5xl!">{t("MostLikely.title")}</h1>
-                <p className="text-lg">{t("MostLikely.tagline")}</p>
+                <h1 className="text-5xl!">
+                    {t(isNever ? "NeverEver.title" : "MostLikely.title")}
+                </h1>
+                <p className="text-lg">
+                    {t(isNever ? "NeverEver.tagline" : "MostLikely.tagline")}
+                </p>
             </div>
             <form onSubmit={join} className="flex flex-col gap-3">
                 <Label htmlFor="room-code">{t("MostLikely.codeLabel")}</Label>

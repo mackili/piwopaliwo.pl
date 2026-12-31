@@ -1,5 +1,5 @@
-import MostLikelyHome from "@/components/most-likely/home";
+import GameHome from "@/components/most-likely/home";
 
 export default function Page() {
-    return <MostLikelyHome />;
+    return <GameHome kind="most_likely" />;
 }

@@ -6,5 +6,5 @@ export default async function Page({
     params: Promise<{ code: string }>;
 }) {
     const { code } = await params;
-    return <Room code={code.toUpperCase()} screen />;
+    return <Room kind="most_likely" code={code.toUpperCase()} screen />;
 }

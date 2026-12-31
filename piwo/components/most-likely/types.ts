@@ -13,18 +13,30 @@ const PlayerSchema = z.object({
     total: z.number(),
 });
 
-/** What `wml_state` returns, see supabase/migrations/*_most_likely_to.sql */
+const GameKindSchema = z.enum(["most_likely", "never_ever"]);
+
+/** Both games use the same rooms, see the migrations */
+export type GameKind = z.infer<typeof GameKindSchema>;
+
+export const GAME_PATHS: Record<GameKind, string> = {
+    most_likely: "/games/most-likely",
+    never_ever: "/games/never-ever",
+};
+
+/** What `wml_state` returns, see supabase/migrations */
 export const GameStateSchema = z.discriminatedUnion("member", [
     z.object({
         member: z.literal(false),
+        kind: GameKindSchema,
         code: z.string(),
         status: z.string(),
     }),
     z.object({
         member: z.literal(true),
+        kind: GameKindSchema,
         id: z.string(),
         code: z.string(),
-        status: z.enum(["lobby", "voting", "results", "finished"]),
+        status: z.enum(["lobby", "writing", "voting", "results", "finished"]),
         version: z.number(),
         me: z.string(),
         isHost: z.boolean(),
@@ -33,6 +45,9 @@ export const GameStateSchema = z.discriminatedUnion("member", [
         rounds: z.number(),
         promptId: z.number().nullable(),
         usedPromptIds: z.array(z.number()),
+        /** Players take turns writing the questions, nothing else is used */
+        turnMode: z.boolean(),
+        turnUserId: z.string().nullable(),
         /** Set when the round's question was written by a player */
         question: z.string().nullable(),
         queueCount: z.number(),

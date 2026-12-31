@@ -12,6 +12,9 @@ const translations = {
         mostLikely: "Kto najprędzej",
         mostLikely_description:
             "Głosujcie na siebie na telefonach, a wyniki zobaczycie na dużym ekranie",
+        neverEver: "Nigdy przenigdy",
+        neverEver_description:
+            "Dokończcie zdanie „Nigdy przenigdy nie…” i zobaczcie, kto pije",
         trapster: "Trapster",
         trapster_description:
             "Zgadnij rok polskiego trash rapu i ułóż oś czasu",
@@ -103,6 +106,39 @@ const translations = {
         readyMade: "Gotowe pytania",
         readyMadeHint: "Wchodzą, gdy kolejka pytań graczy jest pusta",
         needQuestions: "Dodajcie własne pytania albo wybierzcie gotowe",
+        turnMode: "Gracze sami wymyślają pytania",
+        turnModeHint:
+            "Bez gotowych pytań. Po kolei każdy wpisuje swoje, wszyscy na nie głosują i kolej na następną osobę. Gra trwa, aż host ją zakończy.",
+        roundN: "Runda {round}",
+        nextTurn: "Następna osoba",
+        yourTurn: "Twoja kolej!",
+        yourTurnHint: "Dokończ pytanie. Gdy je wyślesz, zobaczą je wszyscy.",
+        submitQuestion: "Pokaż wszystkim",
+        writing: "{name} wymyśla pytanie…",
+        skipTurn: "Pomiń kolej",
+    },
+    NeverEver: {
+        title: "Nigdy przenigdy…",
+        tagline:
+            "Po kolei każdy kończy zdanie „Nigdy przenigdy nie…”. Kto to robił, ten pije. Host pokazuje grę na dużym ekranie, a reszta odpowiada na telefonach.",
+        whoIs: "Nigdy przenigdy nie…",
+        orVisit:
+            "albo wejdź na piwopaliwo.pl i wpisz kod w grze „Nigdy przenigdy”",
+        addPlaceholder: "np. spałem na dworcu",
+        turnModeHint:
+            "Po kolei każdy kończy zdanie, wszyscy odpowiadają szczerze i kolej na następną osobę. Kto to robił, ten pije. Gra trwa, aż host ją zakończy.",
+        yourTurnHint: "Dokończ zdanie. Gdy je wyślesz, zobaczą je wszyscy.",
+        writing: "{name} wymyśla zdanie…",
+        did: "Zdarzyło mi się",
+        didNot: "Nigdy",
+        votedCount: "Odpowiedzi: {n} z {all}",
+        voteHere: "Odpowiedz na tym ekranie",
+        voteSaved: "Odpowiedź zapisana. Czekamy na resztę.",
+        changeVote: "Zmień odpowiedź",
+        notPlaying: "Nie bierzesz udziału w grze.",
+        resultTitle: "Pijecie!",
+        nobody: "Nikt tego nie robił",
+        finalHint: "Ile rzeczy z tej gry kto robił",
     },
     Trapster: {
         tagline:

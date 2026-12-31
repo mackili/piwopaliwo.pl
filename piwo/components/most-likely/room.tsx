@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { QRCodeSVG } from "qrcode.react";
 import {
     CheckIcon,
@@ -20,7 +21,7 @@ import { Switch } from "@/components/ui/switch";
 import { UserAvatar } from "@/components/user-avatar";
 import { useCurrentLocale, useI18n } from "@/locales/client";
 import { prompts } from "./prompts";
-import { MemberState, Player } from "./types";
+import { GAME_PATHS, GameKind, MemberState, Player } from "./types";
 import { useGame } from "./use-game";
 
 const READY_MADE_OPTIONS = [0, 5, 10, 20] as const;
@@ -47,9 +48,11 @@ interface ViewProps {
  * controls, so one device is enough to host and play.
  */
 export default function Room({
+    kind,
     code,
     screen = false,
 }: {
+    kind: GameKind;
     code: string;
     screen?: boolean;
 }) {
@@ -60,7 +63,18 @@ export default function Room({
     // Lives here so that a new round doesn't wipe a half-written question
     const [draft, setDraft] = useState("");
     const rootRef = useRef<HTMLDivElement>(null);
-    const home = `/${locale}/games/most-likely`;
+    const router = useRouter();
+    const home = `/${locale}${GAME_PATHS[kind]}`;
+
+    // The code was entered in the other game
+    const actualKind = state?.kind ?? kind;
+    useEffect(() => {
+        if (actualKind !== kind) {
+            router.replace(
+                `/${locale}${GAME_PATHS[actualKind]}/${code}${screen ? "/screen" : ""}`,
+            );
+        }
+    }, [actualKind, kind, router, locale, code, screen]);
 
     const run: Run = async (call) => {
         setPending(true);
@@ -74,7 +88,7 @@ export default function Room({
         return !error;
     };
 
-    if (state === undefined) {
+    if (state === undefined || actualKind !== kind) {
         return (
             <Message>
                 <LoaderCircle className="size-8 animate-spin" />
@@ -143,10 +157,12 @@ export default function Room({
                 <Lobby {...view} questions={questions} />
             ) : state.status === "finished" ? (
                 <Finished {...view} home={home} />
+            ) : state.status === "writing" ? (
+                <Writing key={state.round} {...view} />
             ) : (
                 <>
                     <Round key={state.round} {...view} />
-                    {screen ? (
+                    {state.turnMode ? null : screen ? (
                         <p className="text-center text-muted-foreground">
                             {t("MostLikely.queueCount", {
                                 n: state.queueCount,
@@ -189,8 +205,8 @@ export default function Room({
                     </Button>
                 )}
                 {state.isHost &&
-                    (state.status === "voting" ||
-                        state.status === "results") && (
+                    state.status !== "lobby" &&
+                    state.status !== "finished" && (
                         <Button
                             variant="ghost"
                             disabled={pending}
@@ -249,8 +265,10 @@ function Lobby({
     const { code } = state;
     const active = state.players.filter((p) => p.active);
     const isPlaying = active.some((p) => p.id === state.me);
-    const hasQuestions = readyMade > 0 || state.queueCount > 0;
-    const joinUrl = `${window.location.origin}/${locale}/games/most-likely/${code}`;
+    const { turnMode } = state;
+    const hasQuestions = turnMode || readyMade > 0 || state.queueCount > 0;
+    const isNever = state.kind === "never_ever";
+    const joinUrl = `${window.location.origin}/${locale}${GAME_PATHS[state.kind]}/${code}`;
 
     const invite = (
         <section className="flex flex-col items-center gap-4 text-center">
@@ -280,7 +298,11 @@ function Lobby({
                     </div>
                     <p className="font-bold">{t("MostLikely.scan")}</p>
                     <p className="max-w-xs text-sm text-muted-foreground">
-                        {t("MostLikely.orVisit")}
+                        {t(
+                            isNever
+                                ? "NeverEver.orVisit"
+                                : "MostLikely.orVisit",
+                        )}
                     </p>
                 </>
             )}
@@ -336,7 +358,16 @@ function Lobby({
                         ))}
                     </ul>
                 </section>
-                {questions}
+                {!turnMode && questions}
+                {turnMode && (isNever || !state.isHost) && (
+                    <p>
+                        {t(
+                            isNever
+                                ? "NeverEver.turnModeHint"
+                                : "MostLikely.turnModeHint",
+                        )}
+                    </p>
+                )}
                 {!state.isHost ? (
                     <p className="text-lg">{t("MostLikely.waitingForHost")}</p>
                 ) : (
@@ -354,51 +385,72 @@ function Lobby({
                                 )
                             }
                         />
-                        <Option
-                            id="spicy"
-                            label={t("MostLikely.spicy")}
-                            hint={t("MostLikely.spicyHint")}
-                            checked={spicy}
-                            onChange={setSpicy}
-                        />
-                        <Option
-                            id="reveal-voters"
-                            label={t("MostLikely.revealVoters")}
-                            hint={t("MostLikely.revealVotersHint")}
-                            checked={revealVoters}
-                            onChange={setRevealVoters}
-                        />
-                        <fieldset>
-                            <legend className="text-sm font-medium">
-                                {t("MostLikely.readyMade")}
-                            </legend>
-                            <p className="mb-2 text-sm text-muted-foreground">
-                                {t("MostLikely.readyMadeHint")}
-                            </p>
-                            <div className="grid grid-cols-4 gap-2">
-                                {READY_MADE_OPTIONS.map((n) => (
-                                    <Button
-                                        key={n}
-                                        type="button"
-                                        variant={
-                                            n === readyMade
-                                                ? "default"
-                                                : "outline"
-                                        }
-                                        aria-pressed={n === readyMade}
-                                        onClick={() => setReadyMade(n)}
-                                    >
-                                        {n}
-                                    </Button>
-                                ))}
-                            </div>
-                        </fieldset>
+                        {!isNever && (
+                            <>
+                                <Option
+                                    id="turn-mode"
+                                    label={t("MostLikely.turnMode")}
+                                    hint={t("MostLikely.turnModeHint")}
+                                    checked={turnMode}
+                                    disabled={pending}
+                                    onChange={(on) =>
+                                        run((s) =>
+                                            s.rpc("wml_set_turn_mode", {
+                                                p_code: code,
+                                                p_turn_mode: on,
+                                            }),
+                                        )
+                                    }
+                                />
+                                <Option
+                                    id="reveal-voters"
+                                    label={t("MostLikely.revealVoters")}
+                                    hint={t("MostLikely.revealVotersHint")}
+                                    checked={revealVoters}
+                                    onChange={setRevealVoters}
+                                />
+                            </>
+                        )}
+                        {!turnMode && (
+                            <>
+                                <Option
+                                    id="spicy"
+                                    label={t("MostLikely.spicy")}
+                                    hint={t("MostLikely.spicyHint")}
+                                    checked={spicy}
+                                    onChange={setSpicy}
+                                />
+                                <fieldset>
+                                    <legend className="text-sm font-medium">
+                                        {t("MostLikely.readyMade")}
+                                    </legend>
+                                    <p className="mb-2 text-sm text-muted-foreground">
+                                        {t("MostLikely.readyMadeHint")}
+                                    </p>
+                                    <div className="grid grid-cols-4 gap-2">
+                                        {READY_MADE_OPTIONS.map((n) => (
+                                            <Button
+                                                key={n}
+                                                type="button"
+                                                variant={
+                                                    n === readyMade
+                                                        ? "default"
+                                                        : "outline"
+                                                }
+                                                aria-pressed={n === readyMade}
+                                                onClick={() => setReadyMade(n)}
+                                            >
+                                                {n}
+                                            </Button>
+                                        ))}
+                                    </div>
+                                </fieldset>
+                            </>
+                        )}
                         <Button
                             className={PRIMARY}
                             disabled={
-                                pending ||
-                                active.length < 2 ||
-                                !hasQuestions
+                                pending || active.length < 2 || !hasQuestions
                             }
                             onClick={() =>
                                 run((s) =>
@@ -434,7 +486,7 @@ function Lobby({
 
 /** "Who's most likely to dance?" -> "dance", as the UI adds the rest. */
 function trimQuestion(text: string, start: string) {
-    const question = text.trim().replace(/[\s?]+$/, "");
+    const question = text.trim().replace(/[\s?.]+$/, "");
     const prefix = start.replace(/…$/, "").toLowerCase();
     return question.toLowerCase().startsWith(`${prefix} `)
         ? question.slice(prefix.length).trim()
@@ -589,17 +641,13 @@ function Round({ state, screen, pending, run }: ViewProps) {
     const votedCount = active.filter((p) => p.voted).length;
     const prompt = prompts.find((p) => p.id === state.promptId);
     const showResults = state.status === "results";
+    const isNever = state.kind === "never_ever";
+    const iVoted = active.some((p) => p.id === state.me && p.voted);
     const next = () =>
         run((s) => s.rpc("wml_next", { p_code: code, p_round: round }));
 
-    async function vote(target: string) {
-        const saved = await run((s) =>
-            s.rpc("wml_vote", {
-                p_code: code,
-                p_round: round,
-                p_target_id: target,
-            }),
-        );
+    async function vote(call: Parameters<Run>[0]) {
+        const saved = await run(call);
         if (saved) {
             setChanging(false);
             // Don't leave the choice on a screen that everybody is looking at
@@ -607,12 +655,17 @@ function Round({ state, screen, pending, run }: ViewProps) {
         }
     }
 
-    const showGrid = screen ? voteHere : !state.myVote || changing;
+    const showGrid = screen ? voteHere : !iVoted || changing;
     return (
         <>
             <section className="flex flex-col gap-3 text-center">
                 <p className="text-muted-foreground">
-                    {t("MostLikely.roundOf", { round, rounds: state.rounds })}
+                    {state.turnMode
+                        ? t("MostLikely.roundN", { round })
+                        : t("MostLikely.roundOf", {
+                              round,
+                              rounds: state.rounds,
+                          })}
                 </p>
                 <h2
                     className={cn(
@@ -621,42 +674,98 @@ function Round({ state, screen, pending, run }: ViewProps) {
                     )}
                 >
                     <span className="block text-[0.6em] text-muted-foreground">
-                        {t("MostLikely.whoIs")}
+                        {t(isNever ? "NeverEver.whoIs" : "MostLikely.whoIs")}
                     </span>
-                    {state.question ?? prompt?.[locale]}?
+                    {state.question ?? prompt?.[locale]}
+                    {isNever ? "." : "?"}
                 </h2>
             </section>
 
             {showResults ? (
-                <Results state={state} screen={screen} />
+                isNever ? (
+                    <WhoDid state={state} screen={screen} />
+                ) : (
+                    <Results state={state} screen={screen} />
+                )
             ) : (
                 <>
-                    {isPlaying && showGrid && (
+                    {isPlaying && showGrid && isNever && (
+                        <div className="mx-auto grid w-full max-w-lg grid-cols-2 gap-3">
+                            {[true, false].map((did) => (
+                                <Button
+                                    key={String(did)}
+                                    variant={did ? "default" : "outline"}
+                                    className={cn(
+                                        "h-24 text-xl font-bold whitespace-normal",
+                                        did &&
+                                            "bg-amber-400 text-black hover:bg-amber-300",
+                                    )}
+                                    disabled={pending}
+                                    onClick={() =>
+                                        vote((s) =>
+                                            s.rpc("wml_answer", {
+                                                p_code: code,
+                                                p_round: round,
+                                                p_did: did,
+                                            }),
+                                        )
+                                    }
+                                >
+                                    {t(
+                                        did
+                                            ? "NeverEver.did"
+                                            : "NeverEver.didNot",
+                                    )}
+                                </Button>
+                            ))}
+                        </div>
+                    )}
+                    {isPlaying && showGrid && !isNever && (
                         <VoteGrid
                             players={active}
                             me={state.me}
                             // On the big screen the previous choice stays secret
                             selected={screen ? null : state.myVote}
                             disabled={pending}
-                            onVote={vote}
+                            onVote={(target) =>
+                                vote((s) =>
+                                    s.rpc("wml_vote", {
+                                        p_code: code,
+                                        p_round: round,
+                                        p_target_id: target,
+                                    }),
+                                )
+                            }
                         />
                     )}
                     {isPlaying && !screen && !showGrid && (
                         <div className="flex flex-col items-center gap-3 text-center">
                             <p role="status" className="text-lg font-bold">
-                                {t("MostLikely.voteSaved")}
+                                {t(
+                                    isNever
+                                        ? "NeverEver.voteSaved"
+                                        : "MostLikely.voteSaved",
+                                )}
                             </p>
                             <Button
                                 variant="outline"
                                 onClick={() => setChanging(true)}
                             >
-                                {t("MostLikely.changeVote")}
+                                {t(
+                                    isNever
+                                        ? "NeverEver.changeVote"
+                                        : "MostLikely.changeVote",
+                                )}
                             </Button>
                         </div>
                     )}
                     {!isPlaying && !screen && (
                         <p className="text-center">
-                            {t("MostLikely.notPlaying")}
+                            {t(
+                                isNever
+                                    ? "NeverEver.notPlaying"
+                                    : "MostLikely.notPlaying",
+                            )}
                         </p>
                     )}
                     <section className="flex flex-col items-center gap-4">
@@ -667,10 +776,15 @@ function Round({ state, screen, pending, run }: ViewProps) {
                                 screen ? "text-3xl" : "text-lg",
                             )}
                         >
-                            {t("MostLikely.votedCount", {
-                                n: votedCount,
-                                all: active.length,
-                            })}
+                            {t(
+                                isNever
+                                    ? "NeverEver.votedCount"
+                                    : "MostLikely.votedCount",
+                                {
+                                    n: votedCount,
+                                    all: active.length,
+                                },
+                            )}
                         </p>
                         {screen && (
                             <ul className="flex flex-wrap justify-center gap-4">
@@ -715,9 +829,13 @@ function Round({ state, screen, pending, run }: ViewProps) {
                         {t(
                             voteHere
                                 ? "MostLikely.hideVote"
-                                : state.myVote
-                                  ? "MostLikely.changeVote"
-                                  : "MostLikely.voteHere",
+                                : iVoted
+                                  ? isNever
+                                      ? "NeverEver.changeVote"
+                                      : "MostLikely.changeVote"
+                                  : isNever
+                                    ? "NeverEver.voteHere"
+                                    : "MostLikely.voteHere",
                         )}
                     </Button>
                 )}
@@ -728,9 +846,11 @@ function Round({ state, screen, pending, run }: ViewProps) {
                         onClick={next}
                     >
                         {t(
-                            round < state.rounds
-                                ? "MostLikely.nextRound"
-                                : "MostLikely.showFinal",
+                            state.turnMode
+                                ? "MostLikely.nextTurn"
+                                : round < state.rounds
+                                  ? "MostLikely.nextRound"
+                                  : "MostLikely.showFinal",
                         )}
                     </Button>
                 )}
@@ -758,12 +878,137 @@ function Round({ state, screen, pending, run }: ViewProps) {
                             disabled={pending}
                             onClick={next}
                         >
-                            {t("MostLikely.skipPrompt")}
+                            {t(
+                                state.turnMode
+                                    ? "MostLikely.skipTurn"
+                                    : "MostLikely.skipPrompt",
+                            )}
                         </Button>
                     </>
                 )}
             </section>
         </>
+    );
+}
+
+/** Turn mode: one player writes the question, the others wait for it. */
+function Writing({ state, screen, pending, run }: ViewProps) {
+    const t = useI18n();
+    const [draft, setDraft] = useState("");
+    const { code, round } = state;
+    const isNever = state.kind === "never_ever";
+    const start = t(isNever ? "NeverEver.whoIs" : "MostLikely.whoIs");
+    const text = trimQuestion(draft, start);
+    const author = state.players.find((p) => p.id === state.turnUserId);
+
+    function submit(e: React.FormEvent) {
+        e.preventDefault();
+        run((s) =>
+            s.rpc("wml_submit_question", {
+                p_code: code,
+                p_round: round,
+                p_text: text,
+            }),
+        );
+    }
+
+    return (
+        <section
+            className={cn(
+                "mx-auto flex w-full flex-col items-center gap-6 text-center",
+                screen && "max-w-3xl",
+            )}
+        >
+            <p className="text-muted-foreground">
+                {t("MostLikely.roundN", { round })}
+            </p>
+            {state.turnUserId === state.me ? (
+                <form onSubmit={submit} className="flex w-full flex-col gap-4">
+                    <div role="status">
+                        <h2>{t("MostLikely.yourTurn")}</h2>
+                    </div>
+                    <Label
+                        htmlFor="turn-question"
+                        className="justify-center text-2xl font-bold"
+                    >
+                        {start}
+                    </Label>
+                    <Input
+                        id="turn-question"
+                        autoFocus
+                        value={draft}
+                        onChange={(e) => setDraft(e.target.value)}
+                        maxLength={MAX_QUESTION_LENGTH}
+                        placeholder={t(
+                            isNever
+                                ? "NeverEver.addPlaceholder"
+                                : "MostLikely.addPlaceholder",
+                        )}
+                        autoComplete="off"
+                        aria-describedby="turn-question-hint"
+                        className="h-14 text-center text-lg md:text-lg"
+                    />
+                    <p
+                        id="turn-question-hint"
+                        className="text-sm text-muted-foreground"
+                    >
+                        {t(
+                            isNever
+                                ? "NeverEver.yourTurnHint"
+                                : "MostLikely.yourTurnHint",
+                        )}
+                    </p>
+                    <Button
+                        type="submit"
+                        className={PRIMARY}
+                        disabled={pending || text.length < 3}
+                    >
+                        {t("MostLikely.submitQuestion")}
+                    </Button>
+                </form>
+            ) : (
+                <>
+                    <UserAvatar
+                        name={author?.name ?? "?"}
+                        avatarUrl={author?.avatarUrl ?? null}
+                        className={cn(
+                            "animate-pulse text-3xl motion-reduce:animate-none",
+                            screen ? "size-40" : "size-24",
+                        )}
+                    />
+                    <div role="status">
+                        <h2
+                            className={cn(
+                                "text-balance break-words normal-case!",
+                                screen && "text-4xl! md:text-6xl!",
+                            )}
+                        >
+                            {t(
+                                isNever
+                                    ? "NeverEver.writing"
+                                    : "MostLikely.writing",
+                                {
+                                    name: author?.name ?? "?",
+                                },
+                            )}
+                        </h2>
+                    </div>
+                </>
+            )}
+            {state.isHost && (
+                <Button
+                    variant="ghost"
+                    disabled={pending}
+                    onClick={() =>
+                        run((s) =>
+                            s.rpc("wml_next", { p_code: code, p_round: round }),
+                        )
+                    }
+                >
+                    {t("MostLikely.skipTurn")}
+                </Button>
+            )}
+        </section>
     );
 }
 
@@ -821,9 +1066,7 @@ function Results({ state, screen }: { state: MemberState; screen: boolean }) {
         state.players.find((p) => p.id === id)?.name ?? "?";
 
     if (ranking.length === 0) {
-        return (
-            <p className="text-center text-lg">{t("MostLikely.nobody")}</p>
-        );
+        return <p className="text-center text-lg">{t("MostLikely.nobody")}</p>;
     }
     return (
         <section
@@ -892,6 +1135,44 @@ function Results({ state, screen }: { state: MemberState; screen: boolean }) {
     );
 }
 
+/** "Never have I ever": everyone who has done it, and so drinks. */
+function WhoDid({ state, screen }: { state: MemberState; screen: boolean }) {
+    const t = useI18n();
+    const guilty = state.players.filter((p) => p.votes);
+    if (guilty.length === 0) {
+        return (
+            <p className={cn("text-center", screen ? "text-3xl" : "text-lg")}>
+                {t("NeverEver.nobody")}
+            </p>
+        );
+    }
+    return (
+        <section className="flex flex-col gap-6">
+            <h3 className={cn("text-center", screen && "text-4xl!")}>
+                {t("NeverEver.resultTitle")}
+            </h3>
+            <ul className="flex flex-wrap justify-center gap-4">
+                {guilty.map((p) => (
+                    <li
+                        key={p.id}
+                        className={cn(
+                            "flex flex-col items-center gap-2 rounded-xl border-2 border-amber-400 bg-amber-400/30 p-4 text-center font-bold",
+                            screen ? "w-48 text-2xl" : "w-32 text-lg",
+                        )}
+                    >
+                        <UserAvatar
+                            name={p.name}
+                            avatarUrl={p.avatarUrl}
+                            className={screen ? "size-24 text-3xl" : "size-14"}
+                        />
+                        <span className="w-full truncate">{p.name}</span>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    );
+}
+
 function Finished({
     state,
     screen,
@@ -906,7 +1187,13 @@ function Finished({
             <h1 className={cn("text-center", !screen && "text-5xl!")}>
                 {t("MostLikely.finalTitle")}
             </h1>
-            <p className="text-muted-foreground">{t("MostLikely.finalHint")}</p>
+            <p className="text-muted-foreground">
+                {t(
+                    state.kind === "never_ever"
+                        ? "NeverEver.finalHint"
+                        : "MostLikely.finalHint",
+                )}
+            </p>
             <ol className="flex w-full flex-col gap-2">
                 {ranking.map((p, i) => (
                     <li
