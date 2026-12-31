@@ -28,13 +28,13 @@ export default function MostLikelyHome() {
         // A phone can't double as the big screen, so it gets the player view
         const isPhone = window.matchMedia("(max-width: 767px)").matches;
         router.push(
-            `/${locale}/apps/most-likely/${data}${isPhone ? "" : "/screen"}`,
+            `/${locale}/games/most-likely/${data}${isPhone ? "" : "/screen"}`,
         );
     }
 
     function join(e: React.FormEvent) {
         e.preventDefault();
-        router.push(`/${locale}/apps/most-likely/${code}`);
+        router.push(`/${locale}/games/most-likely/${code}`);
     }
 
     return (

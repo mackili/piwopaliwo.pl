@@ -16,6 +16,15 @@ const nextConfig: NextConfig = {
         turbopackServerFastRefresh: false,
     },
     cacheComponents: true,
+    async redirects() {
+        return [
+            {
+                source: "/:locale/apps/most-likely/:path*",
+                destination: "/:locale/games/most-likely/:path*",
+                permanent: false,
+            },
+        ];
+    },
 };
 
 const withMDX = createMDX({

@@ -17,6 +17,7 @@ const translations = {
             "Guess the year of Polish trash rap and build a timeline",
         home: "Home",
         games: "Games",
+        games_description: "Games we've made for the platform",
         blog: "Blog",
         blog_description:
             "Main channel of PiwoPaliwo's communication with humanity",
@@ -62,12 +63,11 @@ const translations = {
         lobbyTitle: "Join the game",
         scan: "Scan the code with your phone",
         orVisit:
-            "or go to piwopaliwo.pl and enter the code in the “Who's most likely to” app",
+            "or go to piwopaliwo.pl and enter the code in the “Who's most likely to” game",
         players: "Players: {n}",
         waitingForHost: "Waiting for the host to start…",
         iPlay: "I'm playing too",
         removePlayer: "Remove {name}",
-        rounds: "Number of questions",
         spicy: "Spicy questions",
         spicyHint: "Adds questions for adults",
         revealVoters: "Show who voted for whom",
@@ -100,6 +100,18 @@ const translations = {
         newGame: "Back to start",
         resultTitle: "Most votes",
         notPlaying: "You're not taking part in the voting.",
+        addQuestion: "Add your own question",
+        addPlaceholder: "e.g. lose their phone tonight",
+        add: "Add",
+        queueHint:
+            "Players' questions are asked one by one, oldest first. You can add them all game long, and nobody sees who wrote them.",
+        queueCount: "In the queue: {n}",
+        myQueue: "Your questions in the queue",
+        removeQuestion: "Remove question: {text}",
+        tooMany: "You can have up to 20 questions in the queue.",
+        readyMade: "Ready-made questions",
+        readyMadeHint: "Used when the players' queue is empty",
+        needQuestions: "Add your own questions or pick some ready-made ones",
     },
     Trapster: {
         tagline:
