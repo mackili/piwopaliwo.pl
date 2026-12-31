@@ -12,6 +12,9 @@ const translations = {
         mostLikely: "Who's most likely to",
         mostLikely_description:
             "Vote for each other on your phones and see the results on a big screen",
+        neverEver: "Never have I ever",
+        neverEver_description:
+            "Take turns finishing the sentence and see who has to drink",
         trapster: "Trapster",
         trapster_description:
             "Guess the year of Polish trash rap and build a timeline",
@@ -112,6 +115,41 @@ const translations = {
         readyMade: "Ready-made questions",
         readyMadeHint: "Used when the players' queue is empty",
         needQuestions: "Add your own questions or pick some ready-made ones",
+        turnMode: "Players make up the questions",
+        turnModeHint:
+            "No ready-made questions. Players take turns writing one, everybody votes on it, and then it's the next person's turn. The game goes on until the host ends it.",
+        roundN: "Round {round}",
+        nextTurn: "Next player",
+        yourTurn: "It's your turn!",
+        yourTurnHint:
+            "Finish the question. Once you submit it, everybody will see it.",
+        submitQuestion: "Show everyone",
+        writing: "{name} is writing a question…",
+        skipTurn: "Skip turn",
+    },
+    NeverEver: {
+        title: "Never have I ever…",
+        tagline:
+            "Players take turns finishing “Never have I ever…”. If you've done it, you drink. The host shows the game on a big screen and everybody answers on their phone.",
+        whoIs: "Never have I ever…",
+        orVisit:
+            "or go to piwopaliwo.pl and enter the code in the “Never have I ever” game",
+        addPlaceholder: "e.g. slept at a train station",
+        turnModeHint:
+            "Players take turns finishing the sentence, everybody answers honestly, and then it's the next person's turn. If you've done it, you drink. The game goes on until the host ends it.",
+        yourTurnHint:
+            "Finish the sentence. Once you submit it, everybody will see it.",
+        writing: "{name} is writing a sentence…",
+        did: "I have",
+        didNot: "Never",
+        votedCount: "Answers: {n} of {all}",
+        voteHere: "Answer on this screen",
+        voteSaved: "Answer saved. Waiting for the others.",
+        changeVote: "Change answer",
+        notPlaying: "You're not taking part in the game.",
+        resultTitle: "Drink up!",
+        nobody: "Nobody has done it",
+        finalHint: "How many of these things everyone has done",
     },
     Trapster: {
         tagline:

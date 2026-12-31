@@ -2313,7 +2313,11 @@ export type Database = {
         Args: { p_code: string; p_text: string }
         Returns: undefined
       }
-      wml_create: { Args: never; Returns: string }
+      wml_answer: {
+        Args: { p_code: string; p_did: boolean; p_round: number }
+        Returns: undefined
+      }
+      wml_create: { Args: { p_kind?: string }; Returns: string }
       wml_end: { Args: { p_code: string }; Returns: undefined }
       wml_join: { Args: { p_code: string }; Returns: undefined }
       wml_leave: {
@@ -2333,6 +2337,10 @@ export type Database = {
         Args: { p_code: string; p_round: number }
         Returns: undefined
       }
+      wml_set_turn_mode: {
+        Args: { p_code: string; p_turn_mode: boolean }
+        Returns: undefined
+      }
       wml_start: {
         Args: {
           p_code: string
@@ -2342,6 +2350,10 @@ export type Database = {
         Returns: undefined
       }
       wml_state: { Args: { p_code: string }; Returns: Json }
+      wml_submit_question: {
+        Args: { p_code: string; p_round: number; p_text: string }
+        Returns: undefined
+      }
       wml_vote: {
         Args: { p_code: string; p_round: number; p_target_id: string }
         Returns: undefined

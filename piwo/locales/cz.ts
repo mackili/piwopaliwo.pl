@@ -12,6 +12,9 @@ export default {
         mostLikely: "Kdo nejspíš",
         mostLikely_description:
             "Hlasujte o sobě na telefonech a výsledky sledujte na velké obrazovce",
+        neverEver: "Ještě nikdy",
+        neverEver_description:
+            "Postupně dokončujte větu a zjistěte, kdo musí pít",
         trapster: "Trapster",
         trapster_description:
             "Hádej rok polského trash rapu a sestav časovou osu",
@@ -112,6 +115,38 @@ export default {
         readyMade: "Připravené otázky",
         readyMadeHint: "Použijí se, když je fronta otázek hráčů prázdná",
         needQuestions: "Přidejte vlastní otázky nebo vyberte připravené",
+        turnMode: "Otázky vymýšlejí hráči",
+        turnModeHint:
+            "Bez připravených otázek. Hráči postupně píšou své otázky, všichni o nich hlasují a pak je na řadě další. Hra trvá, dokud ji hostitel neukončí.",
+        roundN: "Kolo {round}",
+        nextTurn: "Další hráč",
+        yourTurn: "Jsi na řadě!",
+        yourTurnHint: "Dokonči otázku. Jakmile ji odešleš, uvidí ji všichni.",
+        submitQuestion: "Ukázat všem",
+        writing: "{name} vymýšlí otázku…",
+        skipTurn: "Přeskočit tah",
+    },
+    NeverEver: {
+        title: "Ještě nikdy…",
+        tagline:
+            "Hráči postupně dokončují větu „Ještě nikdy jsem…“. Kdo to dělal, pije. Hostitel ukazuje hru na velké obrazovce a ostatní odpovídají na telefonu.",
+        whoIs: "Ještě nikdy jsem…",
+        orVisit: "nebo otevři piwopaliwo.pl a zadej kód ve hře „Ještě nikdy“",
+        addPlaceholder: "např. nespal na nádraží",
+        turnModeHint:
+            "Hráči postupně dokončují větu, všichni upřímně odpovídají a pak je na řadě další. Kdo to dělal, pije. Hra trvá, dokud ji hostitel neukončí.",
+        yourTurnHint: "Dokonči větu. Jakmile ji odešleš, uvidí ji všichni.",
+        writing: "{name} vymýšlí větu…",
+        did: "Už ano",
+        didNot: "Nikdy",
+        votedCount: "Odpovědi: {n} z {all}",
+        voteHere: "Odpovědět na této obrazovce",
+        voteSaved: "Odpověď uložena. Čekáme na ostatní.",
+        changeVote: "Změnit odpověď",
+        notPlaying: "Hry se neúčastníš.",
+        resultTitle: "Pijete!",
+        nobody: "Nikdo to nedělal",
+        finalHint: "Kolik věcí z této hry kdo dělal",
     },
     Trapster: {
         tagline:

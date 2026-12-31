@@ -12,6 +12,9 @@ export default {
         mostLikely: "Kes kõige tõenäolisemalt",
         mostLikely_description:
             "Hääletage üksteise poolt telefonis ja vaadake tulemusi suurel ekraanil",
+        neverEver: "Ma ei ole kunagi",
+        neverEver_description:
+            "Lõpetage kordamööda lause ja vaadake, kes peab jooma",
         trapster: "Trapster",
         trapster_description:
             "Arva ära Poola trash-räpi aasta ja ehita ajajoon",
@@ -110,6 +113,39 @@ export default {
         readyMade: "Valmis küsimused",
         readyMadeHint: "Kasutatakse siis, kui mängijate järjekord on tühi",
         needQuestions: "Lisage oma küsimusi või valige valmis küsimused",
+        turnMode: "Mängijad mõtlevad küsimused ise välja",
+        turnModeHint:
+            "Valmis küsimusi pole. Mängijad kirjutavad kordamööda küsimuse, kõik hääletavad ja siis on järgmise kord. Mäng kestab, kuni korraldaja selle lõpetab.",
+        roundN: "Voor {round}",
+        nextTurn: "Järgmine mängija",
+        yourTurn: "Sinu kord!",
+        yourTurnHint: "Lõpeta küsimus. Kui selle saadad, näevad seda kõik.",
+        submitQuestion: "Näita kõigile",
+        writing: "{name} mõtleb küsimust välja…",
+        skipTurn: "Jäta kord vahele",
+    },
+    NeverEver: {
+        title: "Ma ei ole kunagi…",
+        tagline:
+            "Mängijad lõpetavad kordamööda lause „Ma ei ole kunagi…”. Kes on seda teinud, see joob. Korraldaja näitab mängu suurel ekraanil ja teised vastavad telefonis.",
+        whoIs: "Ma ei ole kunagi…",
+        orVisit:
+            "või ava piwopaliwo.pl ja sisesta kood mängus „Ma ei ole kunagi”",
+        addPlaceholder: "nt maganud rongijaamas",
+        turnModeHint:
+            "Mängijad lõpetavad kordamööda lause, kõik vastavad ausalt ja siis on järgmise kord. Kes on seda teinud, see joob. Mäng kestab, kuni korraldaja selle lõpetab.",
+        yourTurnHint: "Lõpeta lause. Kui selle saadad, näevad seda kõik.",
+        writing: "{name} mõtleb lauset välja…",
+        did: "Olen teinud",
+        didNot: "Mitte kunagi",
+        votedCount: "Vastused: {n}/{all}",
+        voteHere: "Vasta sellel ekraanil",
+        voteSaved: "Vastus on salvestatud. Ootame teisi.",
+        changeVote: "Muuda vastust",
+        notPlaying: "Sa ei osale mängus.",
+        resultTitle: "Jooge!",
+        nobody: "Keegi pole seda teinud",
+        finalHint: "Kui palju neist asjadest igaüks teinud on",
     },
     Trapster: {
         tagline:
