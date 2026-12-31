@@ -2309,6 +2309,35 @@ export type Database = {
         Args: { p_trip_travel_id: string }
         Returns: Json
       }
+      wml_create: { Args: never; Returns: string }
+      wml_end: { Args: { p_code: string }; Returns: undefined }
+      wml_join: { Args: { p_code: string }; Returns: undefined }
+      wml_leave: {
+        Args: { p_code: string; p_user_id?: string }
+        Returns: undefined
+      }
+      wml_next: {
+        Args: { p_code: string; p_round: number }
+        Returns: undefined
+      }
+      wml_play_again: { Args: { p_code: string }; Returns: undefined }
+      wml_reveal: {
+        Args: { p_code: string; p_round: number }
+        Returns: undefined
+      }
+      wml_start: {
+        Args: {
+          p_code: string
+          p_prompt_ids: number[]
+          p_reveal_voters: boolean
+        }
+        Returns: undefined
+      }
+      wml_state: { Args: { p_code: string }; Returns: Json }
+      wml_vote: {
+        Args: { p_code: string; p_round: number; p_target_id: string }
+        Returns: undefined
+      }
     }
     Enums: {
       acc_group_user_status: "invited" | "accepted" | "rejected" | "owner"
